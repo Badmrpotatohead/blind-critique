@@ -1,0 +1,74 @@
+---
+name: blind-app-critique
+description: >-
+  Conduct a blind, user-experience-only critique of a non-game app (web, SaaS,
+  mobile/PWA, or desktop) on its latest live production build or deployed URL
+  and deliver a visual sidebar artifact with embedded headless screenshots,
+  measured load metrics, commercial benchmarks, and a tiered action plan. Use
+  when the user asks for an app critique, product review, UX audit, design
+  critique, or best-in-class evaluation of any non-game app or website.
+---
+
+# Blind App Critique
+
+Evaluate a non-game app strictly from what a real user sees, clicks, and experiences in the current shipped build or live deployment — never from PRDs, internal history, or raw implementation details. Present the complete critique as a visual markdown artifact modeled on an executive best-in-class product review.
+
+## 1. Strict Blindness Rules (Non-Negotiable)
+
+1. **Judge only the live user experience.** Every critique point must trace back to something visible, interactive, or measurable in the built or deployed app.
+2. **Do not read internal history or planning artifacts.** Never open or rely on PRDs, design docs, specs, audit folders (`context/`, `docs/`, `audits/`, `plans/`, `COMPLETION_LOG*`), git commit history, changelogs, or developer rationale comments.
+3. **Never surface unshipped or flag-gated code.** Do not recommend shipping hidden feature flags, internal admin toggles, or shelved experiments found in source code.
+4. **Never critique raw internal config or code choices.** Do not judge database schemas, internal thresholds, API internals, or component architecture from source code; evaluate speed, reliability, and workflow quality only by how the app behaves on screen.
+5. **Limit source inspection to operational steps.** Only read `package.json`, build configs, or `.env.example` to discover how to pull, build, test, and serve the production bundle locally (or locate the live URL), or inspect runtime wiring after observing a concrete bug live.
+
+## 2. Preparation & Live Capture (Headless Only)
+
+1. **Target & fresh pull (when local):** If critiquing a local repo and requested or behind remote, pull the latest code on the target branch without inspecting commit messages to form product opinions. Note the short commit hash and branch (or live deployment URL and timestamp) for the artifact header only.
+2. **Build & automated checks (when local):** Run the project's production build and automated test/typecheck suite to record pass/fail status and bundle size.
+3. **Capture the live app headlessly:** Open the deployed URL or serve the built production output locally and drive it with a headless browser (such as Playwright / headless Chromium) — never manipulate visible desktop windows.
+   - Test across three viewports: desktop (`1440×900` or `1280×800`), compact laptop (`1024×640`), and mobile portrait (`390×844`).
+   - Walk the actual cold-user path from an empty cache:
+     1. Landing / entry screen (first-5-seconds value proposition and CTA)
+     2. Sign-up, onboarding, or first-run empty state (if an auth wall blocks live sign-in without credentials, evaluate everything up to and including the gate, and note the auth boundary honestly)
+     3. Primary core workflow / main workspace (completing the app's #1 job end-to-end)
+     4. Secondary views, navigation, search/filtering, and detail screens
+     5. Forms, validation, loading/skeleton states, and error/edge-case handling
+     6. Settings, account/billing/upgrade prompts, modals, drawers, and mobile navigation
+   - Record real cold-load network metrics: total transfer bytes, decoded bytes, request count, largest blocking assets, time to first meaningful paint / interactive readiness, failed network requests (4xx/5xx), and any browser console or uncaught page errors.
+4. **Stage evidence for the report:** Save or copy every screenshot you cite into an `evidence/` folder alongside the critique report (in Antigravity, `<artifactDir>/evidence/`) so every embedded image renders cleanly.
+
+## 3. Evaluation Rubric
+
+Benchmark the app against 3 to 5 named commercial category leaders in its exact problem space (best-in-class consumer, SaaS, or vertical references). Score each dimension out of 10 with blunt, concrete reasoning:
+
+1. **Value Proposition & Product Identity** — First-5-seconds clarity, positioning, distinctiveness from category peers, and whether a cold visitor immediately grasps what the product does and why to care.
+2. **Core Workflow & Task Efficiency** — Friction on the #1 job-to-be-done, information architecture, navigation clarity, step count, and whether the main loop feels effortless or clunky.
+3. **Visual Design, Brand & Hierarchy** — Aesthetic cohesion, spacing, typography, scannability, contrast, and specific visual blemishes or generic/template tells seen in captures.
+4. **UI Polish, States & Responsive Craft** — Layout integrity across desktop, laptop, and mobile viewports, alignment, overflow/clipping, empty states, loading states, error states, and modal/drawer craft.
+5. **Interaction Feel, Feedback & Accessibility** — Perceived snappiness, micro-interactions, form and button feedback, keyboard/focus handling, text legibility, and touch-target ergonomics.
+6. **Onboarding, Activation & Time-to-Value** — How cleanly a cold user reaches their first real outcome without stalling, guessing, or hitting premature friction.
+7. **Trust, Reliability & Edge-Case Handling** — Live console/network errors, broken states, validation clarity, copy credibility, and whether the product feels dependable enough to rely on.
+8. **Performance, Loading & Platform Readiness** — Measured cold-load weight, request count, asset bottlenecks, rendering responsiveness, and target-device fit.
+9. **Market Positioning, Monetization & Conversion** — Realistic pricing/plan clarity (if present), funnel friction, willingness-to-pay cues, retention hooks, and competitive readiness.
+
+## 4. Report / Artifact Format
+
+Write the full report as a markdown document (`<app-slug>_critique.md`) — in Antigravity, save it as a user-facing sidebar artifact in the conversation's artifact directory; in Claude Code or Codex, save it (and its `evidence/` screenshots) in a clean non-tracked report folder (or wherever the user specifies) so the repo stays clean — with the following structure:
+
+1. **Title & Build Header:** Target URL or build commit/branch, automated check summary (if local), and live browser console / failed-network error count.
+2. **Executive Scorecard Table:** Benchmarks named up front, followed by a 5-column 10-point scorecard table across all criteria plus an overall readiness bottom row:
+   - Exact columns: `| Dimension | Score | Verdict | Biggest Strength | Biggest Gap to Best-in-Class |`
+   - Keep `Verdict` short and punchy (2–5 words, e.g., `Category standout`, `Strong, close`, `Biggest conversion risk`).
+   - Make `Biggest Strength` specific and concrete (what genuinely hits commercial quality today).
+   - Make `Biggest Gap to Best-in-Class` pinpoint the single highest-leverage blocker holding that dimension back from top-tier commercial quality.
+   - Include a bold final row for `Overall Commercial Readiness` summarizing the composite score, overall verdict, top standout strength, and top priority gaps.
+3. **Verification Boundary (`> [!IMPORTANT]`):** Explicitly state what was observed live (viewports, cold-load capture, flows completed, test runs) versus what remains unverified (auth-gated flows if no test credentials were supplied, real-device touch/mobile feel, screen-reader audit, live email/SMS/push delivery, real outside user testing).
+4. **Locked Owner Decisions (if any):** If the user specified non-negotiable choices in their request, record them explicitly and do not recommend reversing them.
+5. **Deep-Dive Sections:** One section per rubric dimension with embedded screenshots (`![Caption](/absolute/path/to/evidence/file.png)`), what hits commercial quality, and concrete defects tied to specific captures.
+6. **Cold-Load Asset & Network Table:** Measured top assets with size, request/error notes, and concrete optimization targets.
+7. **Prioritized Action Plan:**
+   - **Tier 0 — Must-Fix Before Launch** (blocking bugs, broken flows, severe layout/mobile collisions, trust or conversion killers)
+   - **Tier 1 — High-Impact Polish** (raises perceived quality and conversion a full grade)
+   - **Tier 2 — Post-Launch / V1.1 Multipliers** (retention loops, growth/sharing levers, power-user workflows, expansion hooks)
+
+After writing the artifact, point the user directly to it in chat without re-summarizing the full report.
