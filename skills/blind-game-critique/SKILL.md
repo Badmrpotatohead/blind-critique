@@ -1,0 +1,68 @@
+---
+name: blind-game-critique
+description: >-
+  Conduct a blind, player-experience-only critique of a game on its latest live
+  production build and deliver a visual sidebar artifact with embedded headless
+  screenshots, measured load metrics, commercial benchmarks, and a tiered action
+  plan. Use when the user asks for a game critique, critic review, playtest
+  evaluation, or AAA-bar review of any game.
+---
+
+# Blind Game Critique
+
+Evaluate a game strictly from what a real player sees, clicks, and experiences in the current shipped build — never from design docs, internal history, or raw tuning constants. Present the complete critique as a visual markdown artifact modeled on an executive AAA-bar review.
+
+## 1. Strict Blindness Rules (Non-Negotiable)
+
+1. **Judge only the live player experience.** Every critique point must trace back to something visible, interactive, or measurable in the built game.
+2. **Do not read internal history or planning artifacts.** Never open or rely on design docs, specs, PRDs, audit folders (`context/`, `docs/`, `audits/`, `plans/`, `COMPLETION_LOG*`), git commit history, changelogs, or developer rationale comments.
+3. **Never surface unshipped or flag-gated code.** Do not recommend shipping hidden developer modes, debug switches, or shelved experiments found in source code.
+4. **Never critique raw internal constants.** Do not judge speed multipliers, damage coefficients, or internal formulas from source code; evaluate pacing, feel, and balance only by how the game plays on screen.
+5. **Limit source inspection to operational steps.** Only read `package.json` or build configs to discover how to pull, build, test, and serve the production bundle locally, or inspect runtime wiring after observing a concrete bug live.
+
+## 2. Preparation & Live Capture (Headless Only)
+
+1. **Fresh pull (when requested or behind remote):** Pull the latest code on the target branch without inspecting commit messages to form product opinions. Note the short commit hash and branch for the artifact header only.
+2. **Build the production bundle:** Run the project's production build and automated test suite to record pass/fail status and bundle size.
+3. **Capture the live game headlessly:** Serve the built production output locally and drive it with a headless browser (such as Playwright / headless Chromium) — never manipulate visible desktop windows.
+   - Test across three viewports: desktop (`1280×720`), compact desktop (`1024×600`), and mobile portrait (`390×844`) — plus mobile landscape if the game is landscape-first.
+   - Walk the actual player path from a cold empty cache:
+     1. Title / landing screen
+     2. Onboarding / tutorial opening
+     3. Early active gameplay (first 90 seconds)
+     4. Mid-action gameplay (core loop under pressure)
+     5. Menus, settings, drawers, and overlays
+     6. Victory / defeat / results screen
+   - Record real cold-load network metrics: total transfer bytes, decoded bytes, request count, largest blocking assets, and any browser console or page errors.
+4. **Stage evidence for the report:** Save or copy every screenshot you cite into an `evidence/` folder alongside the critique report (in Antigravity, `<artifactDir>/evidence/`) so every embedded image renders cleanly.
+
+## 3. Evaluation Rubric
+
+Benchmark the game against 3 to 5 named commercial leaders in its exact genre (both prestige indie and AAA references). Score each dimension out of 10 with blunt, concrete reasoning:
+
+1. **Originality & Design Identity** — Hook clarity, mechanical distinctiveness, and differentiation from genre peers.
+2. **Core Gameplay, Balance & Pacing** — Feel of the core loop, cognitive load, difficulty curve, and first-90-seconds impression.
+3. **Visual Polish — Game World** — Cohesion, readability, materials/art direction, animation, and specific visual blemishes seen in captures.
+4. **Visual Polish — UI, HUD & Typography** — Menu-vs-gameplay consistency, layout collisions across viewports, text legibility, and cheap tells.
+5. **Special FX, Tactile Feel & Audio** — Feedback on key verbs, visual payoff, and audio presence (always mark human-ear mix quality as unverified).
+6. **Replayability & Retention** — Session arc, progression cadence, variety, and "one more run" pull.
+7. **Ease of Use & Onboarding** — How cleanly a cold player grasps the controls and rules without stalling.
+8. **Loading & Platform Readiness** — Measured cold-load weight, request count, asset bottlenecks, and target-device fit.
+9. **Market Value, Pricing & Platform Placement** — Realistic price band, best launch channels, competitive positioning, and funnel fit.
+
+## 4. Report / Artifact Format
+
+Write the full report as a markdown document (`<game-slug>_critique.md`) — in Antigravity, save it as a user-facing sidebar artifact in the conversation's artifact directory; in Claude Code or Codex, save it (and its `evidence/` screenshots) in a clean non-tracked report folder (or wherever the user specifies) so the repo stays clean — with the following structure:
+
+1. **Title & Build Header:** Build commit/branch, automated check summary, and live browser console error count.
+2. **Executive Scorecard Table:** Benchmarks named up front, 10-point score table across all criteria, and an overall readiness score.
+3. **Verification Boundary (`> [!IMPORTANT]`):** Explicitly state what was observed live (viewports, cold-load capture, test runs) versus what remains unverified (audio mix by human ear, physical touch/controller feel, real mobile device memory, real outside human playtesting).
+4. **Locked Owner Decisions (if any):** If the user specified non-negotiable choices in their request, record them explicitly and do not recommend reversing them.
+5. **Deep-Dive Sections:** One section per rubric dimension with embedded screenshots (`![Caption](/absolute/path/to/evidence/file.png)`), what hits commercial quality, and concrete defects tied to specific captures.
+6. **Cold-Load Asset Table:** Measured top assets with size and concrete optimization targets.
+7. **Prioritized Action Plan:**
+   - **Tier 0 — Must-Fix Before Launch** (blocking visual defects, onboarding collisions, critical load/funnel issues)
+   - **Tier 1 — High-Impact Polish** (raises perceived quality a full grade)
+   - **Tier 2 — Post-Launch / V1.1 Multipliers** (retention hooks, expansion levers, marketing kits)
+
+After writing the artifact, point the user directly to it in chat without re-summarizing the full report.
