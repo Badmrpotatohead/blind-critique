@@ -40,7 +40,7 @@ Evaluate a non-game app strictly from what a real user sees, clicks, and experie
 
 ## 3. Evaluation Rubric
 
-Benchmark the app against 3 to 5 named commercial category leaders in its exact problem space (best-in-class consumer, SaaS, or vertical references). Score each dimension out of 10 with blunt, concrete reasoning:
+Benchmark the app against 3 to 5 named commercial category leaders in its exact problem space (best-in-class consumer, SaaS, or vertical references). Score each dimension out of 10 to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole-integer scores, since `7.0` and `7.9` represent meaningfully different quality bars) with blunt, concrete reasoning:
 
 1. **Value Proposition & Product Identity** — First-5-seconds clarity, positioning, distinctiveness from category peers, and whether a cold visitor immediately grasps what the product does and why to care.
 2. **Core Workflow & Task Efficiency** — Friction on the #1 job-to-be-done, information architecture, navigation clarity, step count, and whether the main loop feels effortless or clunky.
@@ -59,6 +59,7 @@ Write the full report as a markdown document (`<app-slug>_critique.md`) — in A
 1. **Title & Build Header:** Target URL or build commit/branch, automated check summary (if local), and live browser console / failed-network error count.
 2. **Executive Scorecard Table:** Benchmarks named up front, followed by a 5-column 10-point scorecard table across all criteria plus an overall readiness bottom row:
    - Exact columns: `| Dimension | Score | Verdict | Biggest Strength | Biggest Gap to Best-in-Class |`
+   - Always format `Score` to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole numbers) for every dimension and the overall row.
    - Keep `Verdict` short and punchy (2–5 words, e.g., `Category standout`, `Strong, close`, `Biggest conversion risk`).
    - Make `Biggest Strength` specific and concrete (what genuinely hits commercial quality today).
    - Make `Biggest Gap to Best-in-Class` pinpoint the single highest-leverage blocker holding that dimension back from top-tier commercial quality.

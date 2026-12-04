@@ -39,7 +39,7 @@ Evaluate a game strictly from what a real player sees, clicks, and experiences i
 
 ## 3. Evaluation Rubric
 
-Benchmark the game against 3 to 5 named commercial leaders in its exact genre (both prestige indie and AAA references). Score each dimension out of 10 with blunt, concrete reasoning:
+Benchmark the game against 3 to 5 named commercial leaders in its exact genre (both prestige indie and AAA references). Score each dimension out of 10 to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole-integer scores, since `7.0` and `7.9` represent meaningfully different quality bars) with blunt, concrete reasoning:
 
 1. **Originality & Design Identity** — Hook clarity, mechanical distinctiveness, and differentiation from genre peers.
 2. **Core Gameplay, Balance & Pacing** — Feel of the core loop, cognitive load, difficulty curve, and first-90-seconds impression.
@@ -58,6 +58,7 @@ Write the full report as a markdown document (`<game-slug>_critique.md`) — in 
 1. **Title & Build Header:** Build commit/branch, automated check summary, and live browser console error count.
 2. **Executive Scorecard Table:** Benchmarks named up front, followed by a 5-column 10-point scorecard table across all criteria plus an overall readiness bottom row:
    - Exact columns: `| Dimension | Score | Verdict | Biggest Strength | Biggest Gap to AAA |`
+   - Always format `Score` to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole numbers) for every dimension and the overall row.
    - Keep `Verdict` short and punchy (2–5 words, e.g., `Flagship differentiator`, `Strong, close`, `Biggest launch risk`).
    - Make `Biggest Strength` specific and concrete (what genuinely hits commercial quality today).
    - Make `Biggest Gap to AAA` pinpoint the single highest-leverage blocker holding that dimension back from an AAA score.
