@@ -46,6 +46,16 @@ In a web, SaaS, mobile, or desktop app repository (or with a live URL), ask your
 
 > Do a blind app critique of this app on its latest production build.
 
+### Owner Verification Sign-Offs (`OWNER_VERIFIED.md`)
+
+Both skills stay blind to design docs and internal history, but will check an optional `OWNER_VERIFIED.md` file in the repository root for human-only checks you have already signed off on (such as audio mix by human ear, real-device testing, or locked product decisions) so future critiques move them out of the unverified bucket.
+
+```markdown
+# Owner Verified
+
+- **Audio mix & soundtrack** — Verified by human ear (2026-12-04, `9154522`)
+```
+
 ## License
 
 MIT

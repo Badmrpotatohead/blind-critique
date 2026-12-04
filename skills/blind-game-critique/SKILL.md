@@ -19,6 +19,7 @@ Evaluate a game strictly from what a real player sees, clicks, and experiences i
 3. **Never surface unshipped or flag-gated code.** Do not recommend shipping hidden developer modes, debug switches, or shelved experiments found in source code.
 4. **Never critique raw internal constants.** Do not judge speed multipliers, damage coefficients, or internal formulas from source code; evaluate pacing, feel, and balance only by how the game plays on screen.
 5. **Limit source inspection to operational steps.** Only read `package.json` or build configs to discover how to pull, build, test, and serve the production bundle locally, or inspect runtime wiring after observing a concrete bug live.
+6. **Honor `OWNER_VERIFIED.md` (sole owner sign-off ledger).** If an `OWNER_VERIFIED.md` file exists in the target repository root, you may read it strictly to record human-only checks the owner has already verified (such as audio mix by human ear, physical touch/controller feel, real-device memory/playtesting, or locked owner decisions) with their sign-off date or commit. Do not read any other internal docs.
 
 ## 2. Preparation & Live Capture (Headless Only)
 
@@ -61,8 +62,8 @@ Write the full report as a markdown document (`<game-slug>_critique.md`) — in 
    - Make `Biggest Strength` specific and concrete (what genuinely hits commercial quality today).
    - Make `Biggest Gap to AAA` pinpoint the single highest-leverage blocker holding that dimension back from an AAA score.
    - Include a bold final row for `Overall AAA Readiness` summarizing the composite score, overall verdict, top standout strength, and top priority gaps.
-3. **Verification Boundary (`> [!IMPORTANT]`):** Explicitly state what was observed live (viewports, cold-load capture, test runs) versus what remains unverified (audio mix by human ear, physical touch/controller feel, real mobile device memory, real outside human playtesting).
-4. **Locked Owner Decisions (if any):** If the user specified non-negotiable choices in their request, record them explicitly and do not recommend reversing them.
+3. **Verification Boundary (`> [!IMPORTANT]`):** Explicitly separate (a) **Observed Live** (viewports, cold-load capture, test runs), (b) **Owner-Verified** (any human-only checks signed off in `OWNER_VERIFIED.md` or the user's prompt, with date/commit — do not flag these as unverified gaps or launch blockers unless a concrete defect is observed live or the user asks for a re-check), and (c) **Unverified** (remaining human-only checks not yet signed off, such as audio mix by human ear, physical touch/controller feel, real mobile device memory, or outside human playtesting).
+4. **Locked Owner Decisions (if any):** Record non-negotiable choices specified in the user's request or in `OWNER_VERIFIED.md`, and do not recommend reversing them.
 5. **Deep-Dive Sections:** One section per rubric dimension with embedded screenshots (`![Caption](/absolute/path/to/evidence/file.png)`), what hits commercial quality, and concrete defects tied to specific captures.
 6. **Cold-Load Asset Table:** Measured top assets with size and concrete optimization targets.
 7. **Prioritized Action Plan:**
