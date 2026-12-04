@@ -55,7 +55,12 @@ Benchmark the game against 3 to 5 named commercial leaders in its exact genre (b
 Write the full report as a markdown document (`<game-slug>_critique.md`) — in Antigravity, save it as a user-facing sidebar artifact in the conversation's artifact directory; in Claude Code or Codex, save it (and its `evidence/` screenshots) in a clean non-tracked report folder (or wherever the user specifies) so the repo stays clean — with the following structure:
 
 1. **Title & Build Header:** Build commit/branch, automated check summary, and live browser console error count.
-2. **Executive Scorecard Table:** Benchmarks named up front, 10-point score table across all criteria, and an overall readiness score.
+2. **Executive Scorecard Table:** Benchmarks named up front, followed by a 5-column 10-point scorecard table across all criteria plus an overall readiness bottom row:
+   - Exact columns: `| Dimension | Score | Verdict | Biggest Strength | Biggest Gap to AAA |`
+   - Keep `Verdict` short and punchy (2–5 words, e.g., `Flagship differentiator`, `Strong, close`, `Biggest launch risk`).
+   - Make `Biggest Strength` specific and concrete (what genuinely hits commercial quality today).
+   - Make `Biggest Gap to AAA` pinpoint the single highest-leverage blocker holding that dimension back from an AAA score.
+   - Include a bold final row for `Overall AAA Readiness` summarizing the composite score, overall verdict, top standout strength, and top priority gaps.
 3. **Verification Boundary (`> [!IMPORTANT]`):** Explicitly state what was observed live (viewports, cold-load capture, test runs) versus what remains unverified (audio mix by human ear, physical touch/controller feel, real mobile device memory, real outside human playtesting).
 4. **Locked Owner Decisions (if any):** If the user specified non-negotiable choices in their request, record them explicitly and do not recommend reversing them.
 5. **Deep-Dive Sections:** One section per rubric dimension with embedded screenshots (`![Caption](/absolute/path/to/evidence/file.png)`), what hits commercial quality, and concrete defects tied to specific captures.
