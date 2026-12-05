@@ -56,6 +56,10 @@ Both skills stay blind to design docs and internal history, but will check an op
 - **Audio mix & soundtrack** — Verified by human ear (2026-12-04, `9154522`)
 ```
 
+### Text-Only Critique History (`critiques/`)
+
+After delivering the visual report with embedded screenshots, each review saves a lightweight **text-only** copy (screenshots stripped) to `critiques/YYYY-MM-DD_<model>_<commit>.md` inside the target repo. Both skills explicitly forbid reading `critiques/` during a review so historical logs never bias future blind scores.
+
 ## License
 
 MIT

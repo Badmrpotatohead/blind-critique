@@ -15,7 +15,7 @@ Evaluate a game strictly from what a real player sees, clicks, and experiences i
 ## 1. Strict Blindness Rules (Non-Negotiable)
 
 1. **Judge only the live player experience.** Every critique point must trace back to something visible, interactive, or measurable in the built game.
-2. **Do not read internal history or planning artifacts.** Never open or rely on design docs, specs, PRDs, audit folders (`context/`, `docs/`, `audits/`, `plans/`, `COMPLETION_LOG*`), git commit history, changelogs, or developer rationale comments.
+2. **Do not read internal history or planning artifacts.** Never open or rely on design docs, specs, PRDs, audit folders (`context/`, `docs/`, `audits/`, `plans/`, `critiques/`, `COMPLETION_LOG*`), git commit history, changelogs, prior critiques, or developer rationale comments.
 3. **Never surface unshipped or flag-gated code.** Do not recommend shipping hidden developer modes, debug switches, or shelved experiments found in source code.
 4. **Never critique raw internal constants.** Do not judge speed multipliers, damage coefficients, or internal formulas from source code; evaluate pacing, feel, and balance only by how the game plays on screen.
 5. **Limit source inspection to operational steps.** Only read `package.json` or build configs to discover how to pull, build, test, and serve the production bundle locally, or inspect runtime wiring after observing a concrete bug live.
@@ -78,4 +78,6 @@ Write the full report as a markdown document (`<game-slug>_critique.md`) — in 
    - **Tier 1 — High-Impact Polish** (raises perceived quality a full grade)
    - **Tier 2 — Post-Launch / V1.1 Multipliers** (retention hooks, expansion levers, marketing kits)
 
-After writing the artifact, point the user directly to it in chat without re-summarizing the full report.
+After writing the artifact, also save a **text-only** archive copy (all embedded screenshot image links stripped, keeping the full text, scorecard, asset table, and action plan) to `critiques/YYYY-MM-DD_<model-slug>_<short-hash>.md` in the target repository root so the repo keeps a lightweight, searchable history of critiques without bloating git with images. Never read `critiques/` before conducting a review.
+
+After saving both, point the user directly to the visual artifact in chat without re-summarizing the full report.
