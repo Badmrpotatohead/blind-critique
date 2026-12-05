@@ -23,13 +23,7 @@ Evaluate a game strictly from what a real player sees, clicks, and experiences i
 
 ## 2. Preparation & Live Capture (Headless Only)
 
-1. **Sync to the latest commit (always):** Critique the newest commit on the target branch, not whatever happens to be checked out.
-   - Run `git fetch` (never skip it; without it you cannot tell whether the checkout is behind).
-   - Confirm the checkout is on the target branch: the branch the user named, otherwise the remote's default branch (`git symbolic-ref refs/remotes/origin/HEAD`). If it is on another branch or a detached HEAD, stop and ask before switching.
-   - If tracked files have uncommitted changes (`git status --porcelain --untracked-files=no` is not empty), stop and ask; never build or critique uncommitted work silently, and never stash, reset, or discard it yourself.
-   - If HEAD is behind its upstream, run `git pull --ff-only`. If the branch has diverged from upstream (local commits not on the remote), stop and ask instead of merging or rebasing.
-   - After syncing, confirm HEAD equals the upstream commit (`git rev-parse HEAD` vs `git rev-parse @{u}`). Do not read commit messages, diffs, or logs to form product opinions; use git only to establish which commit you are critiquing.
-   - Note the branch, short commit hash, and sync status (e.g., `up to date with origin/main`) for the artifact header only.
+1. **Fresh pull (when requested or behind remote):** Pull the latest code on the target branch without inspecting commit messages to form product opinions. Note the short commit hash and branch for the artifact header only.
 2. **Build the production bundle:** Run the project's production build and automated test suite to record pass/fail status and bundle size.
 3. **Capture the live game headlessly:** Serve the built production output locally and drive it with a headless browser (such as Playwright / headless Chromium) — never manipulate visible desktop windows.
    - Test across three viewports: desktop (`1280×720`), compact desktop (`1024×600`), and mobile portrait (`390×844`) — plus mobile landscape if the game is landscape-first.
@@ -45,13 +39,19 @@ Evaluate a game strictly from what a real player sees, clicks, and experiences i
 
 ## 3. Evaluation Rubric
 
-Benchmark the game against 3 to 5 named commercial leaders in its exact genre (both prestige indie and AAA references). Score each dimension out of 10 to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole-integer scores, since `7.0` and `7.9` represent meaningfully different quality bars) with blunt, concrete reasoning:
+Benchmark the game against 3 to 5 named commercial leaders in its exact genre (both prestige indie and AAA references). Score each dimension out of 10 to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole-integer scores, since `7.0` and `7.9` represent meaningfully different quality bars) with blunt, concrete reasoning.
+
+**Score Calibration & Anti-Nitpick Guardrails:**
+- **Use the full scale honestly:** `< 6.0` = broken or early prototype; `6.0–6.9` = rough with clear launch blockers; `7.0–7.9` = solid indie with visible UX/polish gaps; `8.0–8.4` = launch-ready commercial quality with minor polish left; `8.5–9.0` = top-tier commercial quality genuinely competitive with category leaders; `9.1–10.0` = category-defining benchmark.
+- **Never invent findings just to fill the template:** If a dimension genuinely matches commercial leaders with no observed defects, write `None observed` in the gap column and score it `8.5+`. Do not manufacture nitpicks or artificially cap scores in the 7s just to appear critical.
+- **Never penalize owner-verified items:** Any human-only check signed off in `OWNER_VERIFIED.md` or the user's prompt counts as verified — never dock or cap a dimension's score because a headless browser cannot hear audio or feel touch controls that the owner already verified.
+- **Zero Tier 0 blockers is a valid outcome:** Only list true launch blockers (crashes, stalls, clipped primary actions, broken flows, severe visual/load failures) in Tier 0. If none exist, write `None — launch-ready` rather than promoting minor polish into Tier 0.
 
 1. **Originality & Design Identity** — Hook clarity, mechanical distinctiveness, and differentiation from genre peers.
 2. **Core Gameplay, Balance & Pacing** — Feel of the core loop, cognitive load, difficulty curve, and first-90-seconds impression.
 3. **Visual Polish — Game World** — Cohesion, readability, materials/art direction, animation, and specific visual blemishes seen in captures.
 4. **Visual Polish — UI, HUD & Typography** — Menu-vs-gameplay consistency, layout collisions across viewports, text legibility, and cheap tells.
-5. **Special FX, Tactile Feel & Audio** — Feedback on key verbs, visual payoff, and audio presence (always mark human-ear mix quality as unverified).
+5. **Special FX, Tactile Feel & Audio** — Feedback on key verbs, visual payoff, and audio presence (mark human-ear mix quality as unverified unless signed off in `OWNER_VERIFIED.md` or the prompt).
 6. **Replayability & Retention** — Session arc, progression cadence, variety, and "one more run" pull.
 7. **Ease of Use & Onboarding** — How cleanly a cold player grasps the controls and rules without stalling.
 8. **Loading & Platform Readiness** — Measured cold-load weight, request count, asset bottlenecks, and target-device fit.
@@ -61,7 +61,7 @@ Benchmark the game against 3 to 5 named commercial leaders in its exact genre (b
 
 Write the full report as a markdown document (`<game-slug>_critique.md`) — in Antigravity, save it as a user-facing sidebar artifact in the conversation's artifact directory; in Claude Code or Codex, save it (and its `evidence/` screenshots) in a clean non-tracked report folder (or wherever the user specifies) so the repo stays clean — with the following structure:
 
-1. **Title & Build Header:** Build commit/branch, sync status against the remote (e.g., `up to date with origin/main`, or why it could not be synced), automated check summary, and live browser console error count.
+1. **Title & Build Header:** Build commit/branch, automated check summary, and live browser console error count.
 2. **Executive Scorecard Table:** Benchmarks named up front, followed by a 5-column 10-point scorecard table across all criteria plus an overall readiness bottom row:
    - Exact columns: `| Dimension | Score | Verdict | Biggest Strength | Biggest Gap to AAA |`
    - Always format `Score` to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole numbers) for every dimension and the overall row.
@@ -74,7 +74,7 @@ Write the full report as a markdown document (`<game-slug>_critique.md`) — in 
 5. **Deep-Dive Sections:** One section per rubric dimension with embedded screenshots (`![Caption](/absolute/path/to/evidence/file.png)`), what hits commercial quality, and concrete defects tied to specific captures.
 6. **Cold-Load Asset Table:** Measured top assets with size and concrete optimization targets.
 7. **Prioritized Action Plan:**
-   - **Tier 0 — Must-Fix Before Launch** (blocking visual defects, onboarding collisions, critical load/funnel issues)
+   - **Tier 0 — Must-Fix Before Launch** (blocking visual defects, onboarding collisions, critical load/funnel issues; write `None — launch-ready` if no true blockers exist)
    - **Tier 1 — High-Impact Polish** (raises perceived quality a full grade)
    - **Tier 2 — Post-Launch / V1.1 Multipliers** (retention hooks, expansion levers, marketing kits)
 

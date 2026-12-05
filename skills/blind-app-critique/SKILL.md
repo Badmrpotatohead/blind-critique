@@ -24,13 +24,7 @@ Evaluate a non-game app strictly from what a real user sees, clicks, and experie
 
 ## 2. Preparation & Live Capture (Headless Only)
 
-1. **Target & sync to the latest commit (when local):** When critiquing a local repo, always critique the newest commit on the target branch, not whatever happens to be checked out.
-   - Run `git fetch` (never skip it; without it you cannot tell whether the checkout is behind).
-   - Confirm the checkout is on the target branch: the branch the user named, otherwise the remote's default branch (`git symbolic-ref refs/remotes/origin/HEAD`). If it is on another branch or a detached HEAD, stop and ask before switching.
-   - If tracked files have uncommitted changes (`git status --porcelain --untracked-files=no` is not empty), stop and ask; never build or critique uncommitted work silently, and never stash, reset, or discard it yourself.
-   - If HEAD is behind its upstream, run `git pull --ff-only`. If the branch has diverged from upstream (local commits not on the remote), stop and ask instead of merging or rebasing.
-   - After syncing, confirm HEAD equals the upstream commit (`git rev-parse HEAD` vs `git rev-parse @{u}`). Do not read commit messages, diffs, or logs to form product opinions; use git only to establish which commit you are critiquing.
-   - Note the branch, short commit hash, and sync status (e.g., `up to date with origin/main`), or the live deployment URL and timestamp, for the artifact header only.
+1. **Target & fresh pull (when local):** If critiquing a local repo and requested or behind remote, pull the latest code on the target branch without inspecting commit messages to form product opinions. Note the short commit hash and branch (or live deployment URL and timestamp) for the artifact header only.
 2. **Build & automated checks (when local):** Run the project's production build and automated test/typecheck suite to record pass/fail status and bundle size.
 3. **Capture the live app headlessly:** Open the deployed URL or serve the built production output locally and drive it with a headless browser (such as Playwright / headless Chromium) — never manipulate visible desktop windows.
    - Test across three viewports: desktop (`1440×900` or `1280×800`), compact laptop (`1024×640`), and mobile portrait (`390×844`).
@@ -46,7 +40,13 @@ Evaluate a non-game app strictly from what a real user sees, clicks, and experie
 
 ## 3. Evaluation Rubric
 
-Benchmark the app against 3 to 5 named commercial category leaders in its exact problem space (best-in-class consumer, SaaS, or vertical references). Score each dimension out of 10 to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole-integer scores, since `7.0` and `7.9` represent meaningfully different quality bars) with blunt, concrete reasoning:
+Benchmark the app against 3 to 5 named commercial category leaders in its exact problem space (best-in-class consumer, SaaS, or vertical references). Score each dimension out of 10 to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole-integer scores, since `7.0` and `7.9` represent meaningfully different quality bars) with blunt, concrete reasoning.
+
+**Score Calibration & Anti-Nitpick Guardrails:**
+- **Use the full scale honestly:** `< 6.0` = broken or early prototype; `6.0–6.9` = rough with clear launch blockers; `7.0–7.9` = functional product with visible UX/polish gaps; `8.0–8.4` = launch-ready commercial quality with minor polish left; `8.5–9.0` = top-tier commercial quality genuinely competitive with category leaders; `9.1–10.0` = category-defining benchmark.
+- **Never invent findings just to fill the template:** If a dimension genuinely matches category leaders with no observed defects, write `None observed` in the gap column and score it `8.5+`. Do not manufacture nitpicks or artificially cap scores in the 7s just to appear critical.
+- **Never penalize owner-verified items:** Any human-only check signed off in `OWNER_VERIFIED.md` or the user's prompt counts as verified — never dock or cap a dimension's score because a headless browser cannot test physical touch feel, audio, or live delivery that the owner already verified.
+- **Zero Tier 0 blockers is a valid outcome:** Only list true launch blockers (broken core flows, severe layout/mobile collisions, console/network failures, trust or conversion killers) in Tier 0. If none exist, write `None — launch-ready` rather than promoting minor polish into Tier 0.
 
 1. **Value Proposition & Product Identity** — First-5-seconds clarity, positioning, distinctiveness from category peers, and whether a cold visitor immediately grasps what the product does and why to care.
 2. **Core Workflow & Task Efficiency** — Friction on the #1 job-to-be-done, information architecture, navigation clarity, step count, and whether the main loop feels effortless or clunky.
@@ -62,7 +62,7 @@ Benchmark the app against 3 to 5 named commercial category leaders in its exact 
 
 Write the full report as a markdown document (`<app-slug>_critique.md`) — in Antigravity, save it as a user-facing sidebar artifact in the conversation's artifact directory; in Claude Code or Codex, save it (and its `evidence/` screenshots) in a clean non-tracked report folder (or wherever the user specifies) so the repo stays clean — with the following structure:
 
-1. **Title & Build Header:** Target URL or build commit/branch, sync status against the remote (if local, e.g., `up to date with origin/main`, or why it could not be synced), automated check summary (if local), and live browser console / failed-network error count.
+1. **Title & Build Header:** Target URL or build commit/branch, automated check summary (if local), and live browser console / failed-network error count.
 2. **Executive Scorecard Table:** Benchmarks named up front, followed by a 5-column 10-point scorecard table across all criteria plus an overall readiness bottom row:
    - Exact columns: `| Dimension | Score | Verdict | Biggest Strength | Biggest Gap to Best-in-Class |`
    - Always format `Score` to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole numbers) for every dimension and the overall row.
@@ -75,7 +75,7 @@ Write the full report as a markdown document (`<app-slug>_critique.md`) — in A
 5. **Deep-Dive Sections:** One section per rubric dimension with embedded screenshots (`![Caption](/absolute/path/to/evidence/file.png)`), what hits commercial quality, and concrete defects tied to specific captures.
 6. **Cold-Load Asset & Network Table:** Measured top assets with size, request/error notes, and concrete optimization targets.
 7. **Prioritized Action Plan:**
-   - **Tier 0 — Must-Fix Before Launch** (blocking bugs, broken flows, severe layout/mobile collisions, trust or conversion killers)
+   - **Tier 0 — Must-Fix Before Launch** (blocking bugs, broken flows, severe layout/mobile collisions, trust or conversion killers; write `None — launch-ready` if no true blockers exist)
    - **Tier 1 — High-Impact Polish** (raises perceived quality and conversion a full grade)
    - **Tier 2 — Post-Launch / V1.1 Multipliers** (retention loops, growth/sharing levers, power-user workflows, expansion hooks)
 
