@@ -23,7 +23,13 @@ Evaluate a game strictly from what a real player sees, clicks, and experiences i
 
 ## 2. Preparation & Live Capture (Headless Only)
 
-1. **Fresh pull (when requested or behind remote):** Pull the latest code on the target branch without inspecting commit messages to form product opinions. Note the short commit hash and branch for the artifact header only.
+1. **Sync to the latest commit (always):** Critique the newest commit on the target branch, not whatever happens to be checked out.
+   - Run `git fetch` (never skip it; without it you cannot tell whether the checkout is behind).
+   - Confirm the checkout is on the target branch: the branch the user named, otherwise the remote's default branch (`git symbolic-ref refs/remotes/origin/HEAD`). If it is on another branch or a detached HEAD, stop and ask before switching.
+   - If tracked files have uncommitted changes (`git status --porcelain --untracked-files=no` is not empty), stop and ask; never build or critique uncommitted work silently, and never stash, reset, or discard it yourself.
+   - If HEAD is behind its upstream, run `git pull --ff-only`. If the branch has diverged from upstream (local commits not on the remote), stop and ask instead of merging or rebasing.
+   - After syncing, confirm HEAD equals the upstream commit (`git rev-parse HEAD` vs `git rev-parse @{u}`). Do not read commit messages, diffs, or logs to form product opinions; use git only to establish which commit you are critiquing.
+   - Note the branch, short commit hash, and sync status (e.g., `up to date with origin/main`) for the artifact header only.
 2. **Build the production bundle:** Run the project's production build and automated test suite to record pass/fail status and bundle size.
 3. **Capture the live game headlessly:** Serve the built production output locally and drive it with a headless browser (such as Playwright / headless Chromium) — never manipulate visible desktop windows.
    - Test across three viewports: desktop (`1280×720`), compact desktop (`1024×600`), and mobile portrait (`390×844`) — plus mobile landscape if the game is landscape-first.
@@ -61,7 +67,7 @@ Benchmark the game against 3 to 5 named commercial leaders in its exact genre (b
 
 Write the full report as a markdown document (`<game-slug>_critique.md`) — in Antigravity, save it as a user-facing sidebar artifact in the conversation's artifact directory; in Claude Code or Codex, save it (and its `evidence/` screenshots) in a clean non-tracked report folder (or wherever the user specifies) so the repo stays clean — with the following structure:
 
-1. **Title & Build Header:** Build commit/branch, automated check summary, and live browser console error count.
+1. **Title & Build Header:** Build commit/branch, sync status against the remote (e.g., `up to date with origin/main`, or why it could not be synced), automated check summary, and live browser console error count.
 2. **Executive Scorecard Table:** Benchmarks named up front, followed by a 5-column 10-point scorecard table across all criteria plus an overall readiness bottom row:
    - Exact columns: `| Dimension | Score | Verdict | Biggest Strength | Biggest Gap to AAA |`
    - Always format `Score` to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole numbers) for every dimension and the overall row.
