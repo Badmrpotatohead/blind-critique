@@ -10,7 +10,7 @@ description: >-
 
 # Blind Game Critique
 
-Evaluate a game strictly from what a real player sees, clicks, and experiences in the current shipped build — never from design docs, internal history, or raw tuning constants. Present the complete critique as a visual markdown artifact modeled on an executive AAA-bar review.
+Evaluate a game strictly from what a real player sees, clicks, and experiences in a production build of the latest target commit (or an explicitly requested URL) — never from design docs, internal history, or raw tuning constants. Present the complete critique as a visual markdown artifact modeled on an executive AAA-bar review.
 
 ## 1. Strict Blindness Rules (Non-Negotiable)
 
@@ -23,7 +23,7 @@ Evaluate a game strictly from what a real player sees, clicks, and experiences i
 
 ## 2. Preparation & Live Capture (Headless Only)
 
-1. **Sync to the latest commit (always):** Critique the newest commit on the target branch, not whatever happens to be checked out.
+1. **Sync to the latest commit and build locally (always):** When critiquing a repository, always critique the newest commit on the target branch built and served locally — never substitute a public production deployment URL unless the user explicitly asks to review that URL. If a public URL is explicitly requested alongside a repo, check whether its deployed commit matches the remote default branch and call out any mismatch up front instead of silently critiquing a stale deployment.
    - Run `git fetch` (never skip it; without it you cannot tell whether the checkout is behind).
    - Confirm the checkout is on the target branch: the branch the user named, otherwise the remote's default branch (`git symbolic-ref refs/remotes/origin/HEAD`). If it is on another branch or a detached HEAD, stop and ask before switching.
    - If tracked files have uncommitted changes (`git status --porcelain --untracked-files=no` is not empty), stop and ask; never build or critique uncommitted work silently, and never stash, reset, or discard it yourself.

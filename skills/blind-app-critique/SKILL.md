@@ -11,7 +11,7 @@ description: >-
 
 # Blind App Critique
 
-Evaluate a non-game app strictly from what a real user sees, clicks, and experiences in the current shipped build or live deployment — never from PRDs, internal history, or raw implementation details. Present the complete critique as a visual markdown artifact modeled on an executive best-in-class product review.
+Evaluate a non-game app strictly from what a real user sees, clicks, and experiences in a production build of the latest target commit (or an explicitly requested live URL) — never from PRDs, internal history, or raw implementation details. Present the complete critique as a visual markdown artifact modeled on an executive best-in-class product review.
 
 ## 1. Strict Blindness Rules (Non-Negotiable)
 
@@ -24,7 +24,7 @@ Evaluate a non-game app strictly from what a real user sees, clicks, and experie
 
 ## 2. Preparation & Live Capture (Headless Only)
 
-1. **Target & sync to the latest commit (when local):** When critiquing a local repo, always critique the newest commit on the target branch, not whatever happens to be checked out.
+1. **Target & sync to the latest commit (when local):** When critiquing a local repository, always critique the newest commit on the target branch built and served locally — never substitute a public production deployment URL unless the user explicitly asks to review that URL. Only critique a public URL when no local repo is provided or when the user explicitly requests it; if both exist, check whether the deployed commit matches the remote default branch and call out any mismatch up front instead of silently critiquing a stale deployment.
    - Run `git fetch` (never skip it; without it you cannot tell whether the checkout is behind).
    - Confirm the checkout is on the target branch: the branch the user named, otherwise the remote's default branch (`git symbolic-ref refs/remotes/origin/HEAD`). If it is on another branch or a detached HEAD, stop and ask before switching.
    - If tracked files have uncommitted changes (`git status --porcelain --untracked-files=no` is not empty), stop and ask; never build or critique uncommitted work silently, and never stash, reset, or discard it yourself.
