@@ -45,7 +45,12 @@ Evaluate a game strictly from what a real player sees, clicks, and experiences i
 
 ## 3. Evaluation Rubric — Adversarial Commercial-Buyer Frame
 
-Evaluate as a **skeptical paying player and rival studio critic** who just paid full price for this game on Steam or the App Store, with 3 to 5 named commercial leaders in its exact genre (both prestige indie and AAA references) already installed next to it. On every dimension, ask: *if I paid full price for this right next to those leaders, would I keep playing or hit Refund in fifteen minutes?*
+Evaluate as a **skeptical paying player and rival studio critic** who just paid full price for this game on Steam or the App Store. Before scoring, anchor your 10-point ruler with **three named reference tiers** in this exact genre (do **not** use Metacritic scores, which compress into 70–85):
+- **~9.0 Benchmark (Genre Leader / Overwhelmingly Positive):** Name 2–3 commercial leaders players happily pay full price for (e.g., *Thronefall*, *Factorio*, *Bad North*, *Brawl Stars*).
+- **~7.0 Benchmark (Solid Shipped Indie / Mostly–Very Positive):** Name 1–2 real, feature-complete shipped indies with full menus, shipped art, and playable viewports, but visible polish or pacing flaws.
+- **~4.5 Benchmark (Game-Jam / Early Prototype / Mixed):** A functional playable build with placeholder/procedural art, missing screens (no title or results screen), or broken secondary viewports.
+
+On every dimension, ask: *if I paid full price for this right next to the 9.0 leaders, would I keep playing or hit Refund in fifteen minutes?*
 
 Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 / 10` — never whole-integer scores) using **commercial parity**, never school grades (where 70% is a polite C):
 - **Baseline = `5.0` (working playable prototype / game-jam build).** Start every dimension at `5.0`, not `10.0`. Every point above `5.0` must be **earned** with visible, shipped commercial-grade evidence; deduct below `5.0` for broken flows, missing foundations (no title/end screen, missing art assets, unplayable viewports), or severe friction.

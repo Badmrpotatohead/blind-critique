@@ -46,7 +46,12 @@ Evaluate a non-game app strictly from what a real user sees, clicks, and experie
 
 ## 3. Evaluation Rubric — Adversarial Commercial-Buyer Frame
 
-Evaluate as a **skeptical paying customer and rival product lead** comparing this product directly against 3 to 5 named commercial category leaders in its exact problem space. On every dimension, ask: *if I were paying full subscription or purchase price for this right next to those leaders, would I adopt it or cancel in five minutes?*
+Evaluate as a **skeptical paying customer and rival product lead**. Before scoring, anchor your 10-point ruler with **three named reference tiers** in this exact problem space:
+- **~9.0 Benchmark (Category Leader):** Name 2–3 best-in-class commercial products customers happily pay full price for (e.g., Linear, Notion, Stripe, Duolingo).
+- **~7.0 Benchmark (Solid Shipped Product):** Name 1–2 real, feature-complete shipped tools with working responsive layouts and real polish, but visible UX or speed flaws.
+- **~4.5 Benchmark (Functional MVP / Prototype):** A working early build with generic/template styling, missing states, or broken mobile/compact layouts.
+
+On every dimension, ask: *if I were paying full subscription or purchase price for this right next to the 9.0 leaders, would I adopt it or cancel in five minutes?*
 
 Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 / 10` — never whole-integer scores) using **commercial parity**, never school grades (where 70% is a polite C):
 - **Baseline = `5.0` (working MVP / functional prototype).** Start every dimension at `5.0`, not `10.0`. Every point above `5.0` must be **earned** with visible, shipped commercial-grade evidence; deduct below `5.0` for broken core workflows, missing foundations (broken mobile/compact layouts, dead states, console/network errors), or severe trust friction.
