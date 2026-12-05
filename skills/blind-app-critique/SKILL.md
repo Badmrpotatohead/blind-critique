@@ -53,14 +53,18 @@ Evaluate as a **skeptical paying customer and rival product lead**. Before scori
 
 On every dimension, ask: *if I were paying full subscription or purchase price for this right next to the 9.0 leaders, would I adopt it or cancel in five minutes?*
 
-Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 / 10` — never whole-integer scores) using **commercial parity**, never school grades (where 70% is a polite C):
-- **Baseline = `5.0` (working MVP / functional prototype).** Start every dimension at `5.0`, not `10.0`. Every point above `5.0` must be **earned** with visible, shipped commercial-grade evidence; deduct below `5.0` for broken core workflows, missing foundations (broken mobile/compact layouts, dead states, console/network errors), or severe trust friction.
-- **`0.0–3.9`:** Broken, unusable, or barebones proof-of-concept.
-- **`4.0–5.9`:** Functional MVP or early prototype (generic/template look, missing states, broken secondary viewports, rough UX).
-- **`6.0–6.9`:** Feature-complete early product with clear polish or conversion risks.
+Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 / 10` — never whole-integer scores) using **commercial parity**, never school grades (where 70% is a polite C). Start every dimension at **`5.0`** (working prototype / MVP baseline) — **never treat `5.0` as a floor**. Every point above `5.0` must be **earned** with visible, shipped commercial-grade evidence; deduct below `5.0` whenever core foundations are missing or broken:
+- **`1.0`:** Completely missing or non-functional (absent capability, crash, or totally unusable).
+- **`2.0–3.9`:** Stubbed or severely broken (barebones proof-of-concept, major blockers, broken core workflows).
+- **`4.0–4.9`:** Rough prototype / early MVP with missing foundations (generic/template styling, missing states, broken mobile/compact viewports, dead ends).
+- **`5.0`:** Working prototype baseline — something real is there in prototype fashion on the main path, but clearly unfinished.
+- **`5.1–5.9`:** Strong MVP showing real craft in parts, still missing shipped polish, edge states, or multi-viewport readiness.
+- **`6.0–6.9`:** Feature-complete early product with real design and full basic flows, but rough edges or clear conversion risks.
 - **`7.0–7.9`:** Solid commercial product with real craft, held back from category leaders by specific, fixable gaps.
 - **`8.0–8.9`:** Top-tier commercial quality genuinely competitive with named category leaders; ready to charge money with pride.
-- **`9.0–10.0`:** Category-defining benchmark that sets a new bar in its space.
+- **`9.0–9.9`:** Award-caliber standout rivaling the best products in its category.
+- **`10.0`:** Absolute top-of-the-category, award-winning, category-defining benchmark.
+- **Anchor self-check:** Before finalizing scores, compare each dimension directly against your own `~4.5` prototype anchor and the `1–10` ladder above. If a dimension still exhibits defining prototype defects (template/placeholder UI, missing core states, broken mobile/compact viewports, or severe trust friction), it must score below `5.0` — do not float it into the `5s` or `6s` just because the app loads cleanly.
 - **Anti-nitpick & owner-verified rules:** Never invent findings just to fill a template — if a dimension genuinely matches category leaders with no observed defects, write `None observed` in the gap column and award `8.5+`. Any human-only check signed off in `OWNER_VERIFIED.md` or the prompt counts as verified and must never dock a score. If no true launch blockers exist, write `None — launch-ready` under Tier 0.
 
 1. **Value Proposition & Product Identity** — First-5-seconds clarity, positioning, distinctiveness from category peers, and whether a cold visitor immediately grasps what the product does and why to care.

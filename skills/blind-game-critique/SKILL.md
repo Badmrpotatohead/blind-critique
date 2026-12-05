@@ -52,14 +52,18 @@ Evaluate as a **skeptical paying player and rival studio critic** who just paid 
 
 On every dimension, ask: *if I paid full price for this right next to the 9.0 leaders, would I keep playing or hit Refund in fifteen minutes?*
 
-Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 / 10` — never whole-integer scores) using **commercial parity**, never school grades (where 70% is a polite C):
-- **Baseline = `5.0` (working playable prototype / game-jam build).** Start every dimension at `5.0`, not `10.0`. Every point above `5.0` must be **earned** with visible, shipped commercial-grade evidence; deduct below `5.0` for broken flows, missing foundations (no title/end screen, missing art assets, unplayable viewports), or severe friction.
-- **`0.0–3.9`:** Broken, unplayable, or barebones tech proof.
-- **`4.0–5.9`:** Working prototype or early alpha (placeholder/procedural art, missing core menus or screens, unshipped viewports, thin juice).
-- **`6.0–6.9`:** Feature-complete early indie with real shipped art, but rough edges or clear launch risks.
+Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 / 10` — never whole-integer scores) using **commercial parity**, never school grades (where 70% is a polite C). Start every dimension at **`5.0`** (working prototype baseline) — **never treat `5.0` as a floor**. Every point above `5.0` must be **earned** with visible, shipped commercial-grade evidence; deduct below `5.0` whenever core foundations are missing or broken:
+- **`1.0`:** Completely missing or non-functional (absent feature, crash, or totally unusable).
+- **`2.0–3.9`:** Stubbed or severely broken (barebones tech proof, major blockers, unplayable core flows).
+- **`4.0–4.9`:** Rough prototype with missing foundations (placeholder/fallback art, missing title/settings/results screens, broken secondary viewports, thin feedback).
+- **`5.0`:** Working prototype baseline — something real is there in prototype fashion and playable on the main path, but clearly unfinished.
+- **`5.1–5.9`:** Strong prototype showing clear craft in parts, still missing shipped assets, shell screens, or multi-viewport readiness.
+- **`6.0–6.9`:** Feature-complete early indie with real shipped art and full basic shell, but rough edges or clear launch risks.
 - **`7.0–7.9`:** Solid commercial indie with real craft, held back from top-tier leaders by specific, fixable gaps.
 - **`8.0–8.9`:** Top-tier commercial quality genuinely competitive with named genre leaders; ready to charge money with pride.
-- **`9.0–10.0`:** Category-defining benchmark that sets a new bar in its genre.
+- **`9.0–9.9`:** Award-caliber standout rivaling the best games in its genre.
+- **`10.0`:** Absolute AAA, top-of-the-genre, award-winning, genre-defining benchmark.
+- **Anchor self-check:** Before finalizing scores, compare each dimension directly against your own `~4.5` prototype anchor and the `1–10` ladder above. If a dimension still exhibits defining prototype defects (fallback/missing assets, missing front-end or end screens, broken secondary viewports, or severe friction), it must score below `5.0` — do not float it into the `5s` or `6s` just because the build boots cleanly.
 - **Anti-nitpick & owner-verified rules:** Never invent findings just to fill a template — if a dimension genuinely matches commercial leaders with no observed defects, write `None observed` in the gap column and award `8.5+`. Any human-only check signed off in `OWNER_VERIFIED.md` or the prompt counts as verified and must never dock a score. If no true launch blockers exist, write `None — launch-ready` under Tier 0.
 
 1. **Originality & Design Identity** — Hook clarity, mechanical distinctiveness, and differentiation from genre peers.
