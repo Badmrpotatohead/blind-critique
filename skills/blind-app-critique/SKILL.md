@@ -44,15 +44,19 @@ Evaluate a non-game app strictly from what a real user sees, clicks, and experie
    - Record real cold-load network metrics: total transfer bytes, decoded bytes, request count, largest blocking assets, time to first meaningful paint / interactive readiness, failed network requests (4xx/5xx), and any browser console or uncaught page errors.
 4. **Stage evidence for the report:** Save or copy every screenshot you cite into an `evidence/` folder alongside the critique report (in Antigravity, `<artifactDir>/evidence/`) so every embedded image renders cleanly.
 
-## 3. Evaluation Rubric
+## 3. Evaluation Rubric — Adversarial Commercial-Buyer Frame
 
-Benchmark the app against 3 to 5 named commercial category leaders in its exact problem space (best-in-class consumer, SaaS, or vertical references). Score each dimension out of 10 to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole-integer scores, since `7.0` and `7.9` represent meaningfully different quality bars) with blunt, concrete reasoning.
+Evaluate as a **skeptical paying customer and rival product lead** comparing this product directly against 3 to 5 named commercial category leaders in its exact problem space. On every dimension, ask: *if I were paying full subscription or purchase price for this right next to those leaders, would I adopt it or cancel in five minutes?*
 
-**Score Calibration & Anti-Nitpick Guardrails:**
-- **Use the full scale honestly:** `< 6.0` = broken or early prototype; `6.0–6.9` = rough with clear launch blockers; `7.0–7.9` = functional product with visible UX/polish gaps; `8.0–8.4` = launch-ready commercial quality with minor polish left; `8.5–9.0` = top-tier commercial quality genuinely competitive with category leaders; `9.1–10.0` = category-defining benchmark.
-- **Never invent findings just to fill the template:** If a dimension genuinely matches category leaders with no observed defects, write `None observed` in the gap column and score it `8.5+`. Do not manufacture nitpicks or artificially cap scores in the 7s just to appear critical.
-- **Never penalize owner-verified items:** Any human-only check signed off in `OWNER_VERIFIED.md` or the user's prompt counts as verified — never dock or cap a dimension's score because a headless browser cannot test physical touch feel, audio, or live delivery that the owner already verified.
-- **Zero Tier 0 blockers is a valid outcome:** Only list true launch blockers (broken core flows, severe layout/mobile collisions, console/network failures, trust or conversion killers) in Tier 0. If none exist, write `None — launch-ready` rather than promoting minor polish into Tier 0.
+Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 / 10` — never whole-integer scores) using **commercial parity**, never school grades (where 70% is a polite C):
+- **Baseline = `5.0` (working MVP / functional prototype).** Start every dimension at `5.0`, not `10.0`. Every point above `5.0` must be **earned** with visible, shipped commercial-grade evidence; deduct below `5.0` for broken core workflows, missing foundations (broken mobile/compact layouts, dead states, console/network errors), or severe trust friction.
+- **`0.0–3.9`:** Broken, unusable, or barebones proof-of-concept.
+- **`4.0–5.9`:** Functional MVP or early prototype (generic/template look, missing states, broken secondary viewports, rough UX).
+- **`6.0–6.9`:** Feature-complete early product with clear polish or conversion risks.
+- **`7.0–7.9`:** Solid commercial product with real craft, held back from category leaders by specific, fixable gaps.
+- **`8.0–8.9`:** Top-tier commercial quality genuinely competitive with named category leaders; ready to charge money with pride.
+- **`9.0–10.0`:** Category-defining benchmark that sets a new bar in its space.
+- **Anti-nitpick & owner-verified rules:** Never invent findings just to fill a template — if a dimension genuinely matches category leaders with no observed defects, write `None observed` in the gap column and award `8.5+`. Any human-only check signed off in `OWNER_VERIFIED.md` or the prompt counts as verified and must never dock a score. If no true launch blockers exist, write `None — launch-ready` under Tier 0.
 
 1. **Value Proposition & Product Identity** — First-5-seconds clarity, positioning, distinctiveness from category peers, and whether a cold visitor immediately grasps what the product does and why to care.
 2. **Core Workflow & Task Efficiency** — Friction on the #1 job-to-be-done, information architecture, navigation clarity, step count, and whether the main loop feels effortless or clunky.
