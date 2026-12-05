@@ -1,6 +1,6 @@
 ---
 name: blind-game-critique
-version: "2.3"
+version: "2.4"
 description: >-
   Conduct a blind, player-experience-only critique of a game on its latest live
   production build and deliver a visual sidebar artifact with embedded headless
@@ -32,8 +32,10 @@ Evaluate a game strictly from what a real player sees, clicks, and experiences i
    - After syncing, confirm HEAD equals the upstream commit (`git rev-parse HEAD` vs `git rev-parse @{u}`). Do not read commit messages, diffs, or logs to form product opinions; use git only to establish which commit you are critiquing.
    - Note the branch, short commit hash, and sync status (e.g., `up to date with origin/main`) for the artifact header only.
 2. **Build the production bundle:** Run the project's production build and automated test suite to record pass/fail status and bundle size.
-3. **Capture the live game headlessly:** Serve the built production output locally and drive it with a headless browser (such as Playwright / headless Chromium) — never manipulate visible desktop windows.
-   - Test across three viewports: desktop (`1280×720`), compact desktop (`1024×600`), and mobile portrait (`390×844`) — plus mobile landscape if the game is landscape-first.
+3. **Determine target platform scope & capture headlessly:** Before testing viewports, determine whether the game targets **Desktop-only**, **Mobile-only**, or **Desktop + Mobile** (default for public browser games) from the user's request, `OWNER_VERIFIED.md`, or clear live cues (such as a desktop-only wrapper or explicit mobile gate). Serve the built production output locally and drive it with a headless browser (such as Playwright / headless Chromium) — never manipulate visible desktop windows.
+   - **Desktop + Mobile:** Test and score desktop (`1280×720`), compact desktop (`1024×600`), and mobile portrait (`390×844`) — plus mobile landscape (`844×390`) if the game is landscape-first — at full weight.
+   - **Desktop-only:** Test and score desktop (`1280×720`) and compact desktop (`1024×600`) at full weight. Do **not** dock scores or file Tier 0 blockers for mobile phone viewports — record mobile as out-of-scope in the Verification Boundary.
+   - **Mobile-only:** Test and score mobile portrait (`390×844`) and landscape (`844×390`) at full weight; treat desktop as out-of-scope.
    - Walk the actual player path from a cold empty cache:
      1. Title / landing screen
      2. Onboarding / tutorial opening
@@ -65,7 +67,7 @@ Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 
 - **`9.0–9.9`:** Award-caliber standout rivaling the best games in its genre.
 - **`10.0`:** Absolute AAA, top-of-the-genre, award-winning, genre-defining benchmark.
 - **Anchor self-check:** Before finalizing scores, compare each dimension directly against your own `~4.5` prototype anchor and the `1–10` ladder above. If a dimension still exhibits defining prototype defects (fallback/missing assets, missing front-end or end screens, broken secondary viewports, or severe friction), it must score below `5.0` — do not float it into the `5s` or `6s` just because the build boots cleanly.
-- **Anti-nitpick & owner-verified rules:** Never invent findings just to fill a template — if a dimension genuinely matches commercial leaders with no observed defects, write `None observed` in the gap column and award `8.5+`. Any human-only check signed off in `OWNER_VERIFIED.md` or the prompt counts as verified and must never dock a score. If no true launch blockers exist, write `None — launch-ready` under Tier 0.
+- **Anti-nitpick, platform-scope & owner-verified rules:** Never invent findings just to fill a template — if a dimension genuinely matches commercial leaders with no observed defects, write `None observed` in the gap column and award `8.5+`. Never dock scores for viewports outside the game's declared platform scope (e.g., mobile phone layout on a desktop-only game). Any human-only check signed off in `OWNER_VERIFIED.md` or the prompt counts as verified and must never dock a score. If no true launch blockers exist, write `None — launch-ready` under Tier 0.
 
 1. **Originality & Design Identity** — Hook clarity, mechanical distinctiveness, and differentiation from genre peers.
 2. **Core Gameplay, Balance & Pacing** — Feel of the core loop, cognitive load, difficulty curve, and first-90-seconds impression.
@@ -81,7 +83,7 @@ Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 
 
 Write the full report as a markdown document (`<game-slug>_critique.md`) — in Antigravity, save it as a user-facing sidebar artifact in the conversation's artifact directory; in Claude Code or Codex, save it (and its `evidence/` screenshots) in a clean non-tracked report folder (or wherever the user specifies) so the repo stays clean — with the following structure:
 
-1. **Title & Build Header:** Build commit/branch, sync status against the remote (e.g., `up to date with origin/main`, or why it could not be synced), **Skill Version** (always print `Skill: blind-game-critique v2.3` matching this file's `version` field so test runs are traceable), automated check summary, and live browser console error count.
+1. **Title & Build Header:** Build commit/branch, sync status against the remote (e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Skill Version** (always print `Skill: blind-game-critique v2.4` matching this file's `version` field so test runs are traceable), automated check summary, and live browser console error count.
 2. **Executive Scorecard Table:** Benchmarks named up front, followed by a 5-column 10-point scorecard table across all criteria plus an overall readiness bottom row:
    - Exact columns: `| Dimension | Score | Verdict | Biggest Strength | Biggest Gap to AAA |`
    - Always format `Score` to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole numbers) for every dimension and the overall row.

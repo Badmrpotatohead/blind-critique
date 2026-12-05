@@ -1,6 +1,6 @@
 ---
 name: blind-app-critique
-version: "2.3"
+version: "2.4"
 description: >-
   Conduct a blind, user-experience-only critique of a non-game app (web, SaaS,
   mobile/PWA, or desktop) on its latest live production build or deployed URL
@@ -33,8 +33,10 @@ Evaluate a non-game app strictly from what a real user sees, clicks, and experie
    - After syncing, confirm HEAD equals the upstream commit (`git rev-parse HEAD` vs `git rev-parse @{u}`). Do not read commit messages, diffs, or logs to form product opinions; use git only to establish which commit you are critiquing.
    - Note the branch, short commit hash, and sync status (e.g., `up to date with origin/main`), or the live deployment URL and timestamp, for the artifact header only.
 2. **Build & automated checks (when local):** Run the project's production build and automated test/typecheck suite to record pass/fail status and bundle size.
-3. **Capture the live app headlessly:** Open the deployed URL or serve the built production output locally and drive it with a headless browser (such as Playwright / headless Chromium) — never manipulate visible desktop windows.
-   - Test across three viewports: desktop (`1440×900` or `1280×800`), compact laptop (`1024×640`), and mobile portrait (`390×844`).
+3. **Determine target platform scope & capture headlessly:** Before testing viewports, determine whether the product targets **Desktop-only**, **Mobile-only**, or **Desktop + Mobile** (default for public web apps) from the user's request, `OWNER_VERIFIED.md`, or clear live cues (such as an Electron desktop shell, explicit desktop-only notice, or separate mobile companion app). Open the deployed URL or serve the built production output locally and drive it with a headless browser (such as Playwright / headless Chromium) — never manipulate visible desktop windows.
+   - **Desktop + Mobile:** Test and score desktop (`1440×900` or `1280×800`), compact laptop (`1024×640`), and mobile portrait (`390×844`) at full weight.
+   - **Desktop-only:** Test and score desktop (`1440×900` or `1280×800`) and compact laptop (`1024×640`) at full weight. Do **not** dock scores or file Tier 0 blockers for mobile phone viewports — record mobile as out-of-scope in the Verification Boundary.
+   - **Mobile-only:** Test and score mobile portrait (`390×844`) and landscape (`844×390`) at full weight; treat desktop as out-of-scope.
    - Walk the actual cold-user path from an empty cache:
      1. Landing / entry screen (first-5-seconds value proposition and CTA)
      2. Sign-up, onboarding, or first-run empty state (if an auth wall blocks live sign-in without credentials, evaluate everything up to and including the gate, and note the auth boundary honestly)
@@ -66,7 +68,7 @@ Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 
 - **`9.0–9.9`:** Award-caliber standout rivaling the best products in its category.
 - **`10.0`:** Absolute top-of-the-category, award-winning, category-defining benchmark.
 - **Anchor self-check:** Before finalizing scores, compare each dimension directly against your own `~4.5` prototype anchor and the `1–10` ladder above. If a dimension still exhibits defining prototype defects (template/placeholder UI, missing core states, broken mobile/compact viewports, or severe trust friction), it must score below `5.0` — do not float it into the `5s` or `6s` just because the app loads cleanly.
-- **Anti-nitpick & owner-verified rules:** Never invent findings just to fill a template — if a dimension genuinely matches category leaders with no observed defects, write `None observed` in the gap column and award `8.5+`. Any human-only check signed off in `OWNER_VERIFIED.md` or the prompt counts as verified and must never dock a score. If no true launch blockers exist, write `None — launch-ready` under Tier 0.
+- **Anti-nitpick, platform-scope & owner-verified rules:** Never invent findings just to fill a template — if a dimension genuinely matches category leaders with no observed defects, write `None observed` in the gap column and award `8.5+`. Never dock scores for viewports outside the product's declared platform scope (e.g., mobile phone layout on a desktop-only Electron app). Any human-only check signed off in `OWNER_VERIFIED.md` or the prompt counts as verified and must never dock a score. If no true launch blockers exist, write `None — launch-ready` under Tier 0.
 
 1. **Value Proposition & Product Identity** — First-5-seconds clarity, positioning, distinctiveness from category peers, and whether a cold visitor immediately grasps what the product does and why to care.
 2. **Core Workflow & Task Efficiency** — Friction on the #1 job-to-be-done, information architecture, navigation clarity, step count, and whether the main loop feels effortless or clunky.
@@ -82,7 +84,7 @@ Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 
 
 Write the full report as a markdown document (`<app-slug>_critique.md`) — in Antigravity, save it as a user-facing sidebar artifact in the conversation's artifact directory; in Claude Code or Codex, save it (and its `evidence/` screenshots) in a clean non-tracked report folder (or wherever the user specifies) so the repo stays clean — with the following structure:
 
-1. **Title & Build Header:** Target URL or build commit/branch, sync status against the remote (if local, e.g., `up to date with origin/main`, or why it could not be synced), **Skill Version** (always print `Skill: blind-app-critique v2.3` matching this file's `version` field so test runs are traceable), automated check summary (if local), and live browser console / failed-network error count.
+1. **Title & Build Header:** Target URL or build commit/branch, sync status against the remote (if local, e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Skill Version** (always print `Skill: blind-app-critique v2.4` matching this file's `version` field so test runs are traceable), automated check summary (if local), and live browser console / failed-network error count.
 2. **Executive Scorecard Table:** Benchmarks named up front, followed by a 5-column 10-point scorecard table across all criteria plus an overall readiness bottom row:
    - Exact columns: `| Dimension | Score | Verdict | Biggest Strength | Biggest Gap to Best-in-Class |`
    - Always format `Score` to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole numbers) for every dimension and the overall row.
