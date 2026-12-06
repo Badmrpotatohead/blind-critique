@@ -1,6 +1,6 @@
 ---
 name: blind-app-critique
-version: "2.4"
+version: "2.5"
 description: >-
   Conduct a blind, user-experience-only critique of a non-game app (web, SaaS,
   mobile/PWA, or desktop) on its latest live production build or deployed URL
@@ -84,7 +84,7 @@ Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 
 
 Write the full report as a markdown document (`<app-slug>_critique.md`) — in Antigravity, save it as a user-facing sidebar artifact in the conversation's artifact directory; in Claude Code or Codex, save it (and its `evidence/` screenshots) in a clean non-tracked report folder (or wherever the user specifies) so the repo stays clean — with the following structure:
 
-1. **Title & Build Header:** Target URL or build commit/branch, sync status against the remote (if local, e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Skill Version** (always print `Skill: blind-app-critique v2.4` matching this file's `version` field so test runs are traceable), automated check summary (if local), and live browser console / failed-network error count.
+1. **Title & Build Header:** Target URL or build commit/branch, sync status against the remote (if local, e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Skill Version** (always print `Skill: blind-app-critique v2.5` matching this file's `version` field so test runs are traceable), automated check summary (if local), and live browser console / failed-network error count.
 2. **Executive Scorecard Table:** Benchmarks named up front, followed by a 5-column 10-point scorecard table across all criteria plus an overall readiness bottom row:
    - Exact columns: `| Dimension | Score | Verdict | Biggest Strength | Biggest Gap to Best-in-Class |`
    - Always format `Score` to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole numbers) for every dimension and the overall row.
@@ -101,6 +101,6 @@ Write the full report as a markdown document (`<app-slug>_critique.md`) — in A
    - **Tier 1 — High-Impact Polish** (raises perceived quality and conversion a full grade)
    - **Tier 2 — Post-Launch / V1.1 Multipliers** (retention loops, growth/sharing levers, power-user workflows, expansion hooks)
 
-After writing the artifact, also save a **text-only** archive copy (all embedded screenshot image links stripped, keeping the full text, scorecard, asset table, and action plan) to `critiques/YYYY-MM-DD_<model-slug>_<short-hash>.md` in the target repository root (when critiquing a local repo) so the repo keeps a lightweight, searchable history of critiques without bloating git with images. Never read `critiques/` before conducting a review.
+After writing the artifact, also save a **text-only** archive copy (all embedded screenshot image links stripped, keeping the full text, scorecard, asset table, and action plan) to `critiques/YYYY-MM-DD_<model-slug>_<short-hash>.md` in the target repository root (when critiquing a local repo) so the repo keeps a lightweight, searchable history of critiques without bloating git with images. **Always commit and push that archive file to the target repository's main branch** — even if you ran the review inside an isolated scratch workspace or detached worktree, write the text-only archive into the target repo's `critiques/` folder, stage **only** that single `critiques/...md` file (never touch or commit unrelated working-tree changes), commit (`docs(critiques): archive blind critique (<short-hash>)`), and push to the remote so every review from every agent is preserved in the shared timeline. If pushing is blocked (offline, no remote, or branch protection), keep the file in `critiques/` and tell the user it could not be pushed. Never read `critiques/` before conducting a review.
 
 After saving both, point the user directly to the visual artifact in chat without re-summarizing the full report.
