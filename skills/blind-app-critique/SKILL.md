@@ -1,6 +1,6 @@
 ---
 name: blind-app-critique
-version: "2.5"
+version: "2.6"
 description: >-
   Conduct a blind, user-experience-only critique of a non-game app (web, SaaS,
   mobile/PWA, or desktop) on its latest live production build or deployed URL
@@ -23,7 +23,23 @@ Evaluate a non-game app strictly from what a real user sees, clicks, and experie
 5. **Limit source inspection to operational steps.** Only read `package.json`, build configs, or `.env.example` to discover how to pull, build, test, and serve the production bundle locally (or locate the live URL), or inspect runtime wiring after observing a concrete bug live.
 6. **Honor `OWNER_VERIFIED.md` (sole owner sign-off ledger).** If an `OWNER_VERIFIED.md` file exists in the target repository root, you may read it strictly to record human-only checks the owner has already verified (such as real-device touch/mobile feel, screen-reader audit, live email/SMS/push delivery, audio/voice quality, or locked owner decisions) with their sign-off date or commit. Do not read any other internal docs.
 
-## 2. Preparation & Live Capture (Headless Only)
+## 2. Review Mode Selection (Single Agent, Focused Deep Dive, or Specialist Swarm)
+
+Before syncing or building, determine the **Review Mode**:
+
+- If the user already named a mode in their prompt (e.g., "single agent", "quick pass", "focus only on onboarding", "swarm", "specialist team"), use that mode directly without asking.
+- If running unattended, scheduled, or non-interactively, default directly to **Single Agent** without blocking.
+- Otherwise, in an interactive chat where no mode was specified, ask briefly which mode the user wants before starting:
+  1. **Single Agent (Default)** — One critic walks the full app and produces the complete 9-dimension scorecard and action plan (fastest for routine checks).
+  2. **Focused Deep Dive** — One critic drills step-by-step into 1–2 user-chosen areas (e.g., onboarding/activation, core workflow, responsive UI polish, or interaction/accessibility) to catch multi-step friction that broad passes miss. Score only the inspected dimension(s) and mark uninspected dimensions `Out of scope (focused pass)`.
+  3. **Specialist Swarm (4 Specialists + Coordinator)** — Best for major milestones, launches, or post-redesign audits. The coordinator performs git sync, builds and serves the production bundle **once** (or verifies the target URL), measures cold-load metrics, and dispatches **4 parallel specialist reviewers** against that single running URL (all bound by Section 1 Strict Blindness Rules; never rebuild per agent):
+     - **Pod 1 — Landing, Onboarding & Activation:** First-5-seconds clarity, sign-up/auth gate, empty states, first-run guidance, and time-to-first-value across target viewports.
+     - **Pod 2 — Core Workflow, Navigation & Trust:** Completing the #1 job-to-be-done end-to-end, secondary views, search/filtering, forms, validation, error states, and edge-case recovery.
+     - **Pod 3 — Visual Design, UI Polish & Responsive Craft:** Brand hierarchy, typography, spacing, alignment, overflow/clipping, modals/drawers, and loading/empty states across every in-scope viewport.
+     - **Pod 4 — Interaction Feel, Feedback & Accessibility:** Perceived snappiness, micro-interactions, button/form feedback, keyboard/focus handling, legibility, and touch-target ergonomics.
+     - **Coordinator Synthesis:** Evaluates holistic dimensions (**Value Proposition & Product Identity**, **Performance, Loading & Platform Readiness**, **Market Positioning, Monetization & Conversion**), deduplicates overlapping findings, resolves contradictions where a specialist requests extra chrome or hints that hurt global simplicity, and writes the single unified scorecard, report, and archive.
+
+## 3. Preparation & Live Capture (Headless Only)
 
 1. **Target & sync to the latest commit (when local):** When critiquing a local repository, always critique the newest commit on the target branch built and served locally — never substitute a public production deployment URL unless the user explicitly asks to review that URL. Only critique a public URL when no local repo is provided or when the user explicitly requests it; if both exist, check whether the deployed commit matches the remote default branch and call out any mismatch up front instead of silently critiquing a stale deployment.
    - Run `git fetch` (never skip it; without it you cannot tell whether the checkout is behind).
@@ -47,7 +63,7 @@ Evaluate a non-game app strictly from what a real user sees, clicks, and experie
    - Record real cold-load network metrics: total transfer bytes, decoded bytes, request count, largest blocking assets, time to first meaningful paint / interactive readiness, failed network requests (4xx/5xx), and any browser console or uncaught page errors.
 4. **Stage evidence for the report:** Save or copy every screenshot you cite into an `evidence/` folder alongside the critique report (in Antigravity, `<artifactDir>/evidence/`) so every embedded image renders cleanly.
 
-## 3. Evaluation Rubric — Adversarial Commercial-Buyer Frame
+## 4. Evaluation Rubric — Adversarial Commercial-Buyer Frame
 
 Evaluate as a **skeptical paying customer and rival product lead**. Before scoring, anchor your 10-point ruler with **three named reference tiers** in this exact problem space:
 - **~9.0 Benchmark (Category Leader):** Name 2–3 best-in-class commercial products customers happily pay full price for (e.g., Linear, Notion, Stripe, Duolingo).
@@ -80,11 +96,11 @@ Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 
 8. **Performance, Loading & Platform Readiness** — Measured cold-load weight, request count, asset bottlenecks, rendering responsiveness, and target-device fit.
 9. **Market Positioning, Monetization & Conversion** — Realistic pricing/plan clarity (if present), funnel friction, willingness-to-pay cues, retention hooks, and competitive readiness.
 
-## 4. Report / Artifact Format
+## 5. Report / Artifact Format
 
 Write the full report as a markdown document (`<app-slug>_critique.md`) — in Antigravity, save it as a user-facing sidebar artifact in the conversation's artifact directory; in Claude Code or Codex, save it (and its `evidence/` screenshots) in a clean non-tracked report folder (or wherever the user specifies) so the repo stays clean — with the following structure:
 
-1. **Title & Build Header:** Target URL or build commit/branch, sync status against the remote (if local, e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Skill Version** (always print `Skill: blind-app-critique v2.5` matching this file's `version` field so test runs are traceable), automated check summary (if local), and live browser console / failed-network error count.
+1. **Title & Build Header:** Target URL or build commit/branch, sync status against the remote (if local, e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Review Mode** (`Single Agent`, `Focused Deep Dive (<area>)`, or `Specialist Swarm`), **Skill Version** (always print `Skill: blind-app-critique v2.6` matching this file's `version` field so test runs are traceable), automated check summary (if local), and live browser console / failed-network error count.
 2. **Executive Scorecard Table:** Benchmarks named up front, followed by a 5-column 10-point scorecard table across all criteria plus an overall readiness bottom row:
    - Exact columns: `| Dimension | Score | Verdict | Biggest Strength | Biggest Gap to Best-in-Class |`
    - Always format `Score` to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole numbers) for every dimension and the overall row.

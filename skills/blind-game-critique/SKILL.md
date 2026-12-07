@@ -1,6 +1,6 @@
 ---
 name: blind-game-critique
-version: "2.5"
+version: "2.6"
 description: >-
   Conduct a blind, player-experience-only critique of a game on its latest live
   production build and deliver a visual sidebar artifact with embedded headless
@@ -22,7 +22,23 @@ Evaluate a game strictly from what a real player sees, clicks, and experiences i
 5. **Limit source inspection to operational steps.** Only read `package.json` or build configs to discover how to pull, build, test, and serve the production bundle locally, or inspect runtime wiring after observing a concrete bug live.
 6. **Honor `OWNER_VERIFIED.md` (sole owner sign-off ledger).** If an `OWNER_VERIFIED.md` file exists in the target repository root, you may read it strictly to record human-only checks the owner has already verified (such as audio mix by human ear, physical touch/controller feel, real-device memory/playtesting, or locked owner decisions) with their sign-off date or commit. Do not read any other internal docs.
 
-## 2. Preparation & Live Capture (Headless Only)
+## 2. Review Mode Selection (Single Agent, Focused Deep Dive, or Specialist Swarm)
+
+Before syncing or building, determine the **Review Mode**:
+
+- If the user already named a mode in their prompt (e.g., "single agent", "quick pass", "focus only on onboarding", "swarm", "specialist team"), use that mode directly without asking.
+- If running unattended, scheduled, or non-interactively, default directly to **Single Agent** without blocking.
+- Otherwise, in an interactive chat where no mode was specified, ask briefly which mode the user wants before starting:
+  1. **Single Agent (Default)** — One critic walks the full game and produces the complete 9-dimension scorecard and action plan (fastest for routine checks).
+  2. **Focused Deep Dive** — One critic drills step-by-step into 1–2 user-chosen areas (e.g., onboarding, HUD/responsive restraint, core pacing, or audio/feel) to catch sequential transition bugs that broad passes miss. Score only the inspected dimension(s) and mark uninspected dimensions `Out of scope (focused pass)`.
+  3. **Specialist Swarm (4 Specialists + Coordinator)** — Best for major milestones, launches, or post-overhaul audits. The coordinator performs git sync, builds and serves the production bundle **once**, measures cold-load metrics, and dispatches **4 parallel specialist reviewers** against that single running local server (all bound by Section 1 Strict Blindness Rules; never rebuild per agent):
+     - **Pod 1 — Onboarding & First-Run Flow:** Title screen, every tutorial beat (desktop and mobile, with and without audio cues), first-90-seconds clarity, and handoff into real gameplay.
+     - **Pod 2 — Core Gameplay, Pacing & Retention:** Full runs/shifts under pressure, balance, difficulty curve, between-run progression, unlocks, secondary modes, and end-of-run screens.
+     - **Pod 3 — UI, HUD, Typography & Cross-Viewport Restraint:** Every menu, drawer, modal, overlay, notification stack, legibility, touch ergonomics, and layout collisions across every in-scope viewport.
+     - **Pod 4 — World Visuals, FX, Tactile Feel & Audio:** Cohesion, lighting, silhouettes, animation, readability at gameplay camera height, feedback on core verbs, and audio/voice consistency.
+     - **Coordinator Synthesis:** Evaluates holistic dimensions (**Originality & Design Identity**, **Loading & Platform Readiness**, **Market Value, Pricing & Platform Placement**), deduplicates overlapping findings, resolves contradictions where a specialist requests extra UI/prompts that hurt global restraint, and writes the single unified scorecard, report, and archive.
+
+## 3. Preparation & Live Capture (Headless Only)
 
 1. **Sync to the latest commit and build locally (always):** When critiquing a repository, always critique the newest commit on the target branch built and served locally — never substitute a public production deployment URL unless the user explicitly asks to review that URL. If a public URL is explicitly requested alongside a repo, check whether its deployed commit matches the remote default branch and call out any mismatch up front instead of silently critiquing a stale deployment.
    - Run `git fetch` (never skip it; without it you cannot tell whether the checkout is behind).
@@ -46,7 +62,7 @@ Evaluate a game strictly from what a real player sees, clicks, and experiences i
    - Record real cold-load network metrics: total transfer bytes, decoded bytes, request count, largest blocking assets, and any browser console or page errors.
 4. **Stage evidence for the report:** Save or copy every screenshot you cite into an `evidence/` folder alongside the critique report (in Antigravity, `<artifactDir>/evidence/`) so every embedded image renders cleanly.
 
-## 3. Evaluation Rubric — Adversarial Commercial-Buyer Frame
+## 4. Evaluation Rubric — Adversarial Commercial-Buyer Frame
 
 Evaluate as a **skeptical paying player and rival studio critic** who just paid full price for this game on Steam or the App Store. Before scoring, anchor your 10-point ruler with **three named reference tiers** in this exact genre (do **not** use Metacritic scores, which compress into 70–85):
 - **~9.0 Benchmark (Genre Leader / Overwhelmingly Positive):** Name 2–3 commercial leaders players happily pay full price for (e.g., *Thronefall*, *Factorio*, *Bad North*, *Brawl Stars*).
@@ -79,11 +95,11 @@ Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 
 8. **Loading & Platform Readiness** — Measured cold-load weight, request count, asset bottlenecks, and target-device fit.
 9. **Market Value, Pricing & Platform Placement** — Realistic price band, best launch channels, competitive positioning, and funnel fit.
 
-## 4. Report / Artifact Format
+## 5. Report / Artifact Format
 
 Write the full report as a markdown document (`<game-slug>_critique.md`) — in Antigravity, save it as a user-facing sidebar artifact in the conversation's artifact directory; in Claude Code or Codex, save it (and its `evidence/` screenshots) in a clean non-tracked report folder (or wherever the user specifies) so the repo stays clean — with the following structure:
 
-1. **Title & Build Header:** Build commit/branch, sync status against the remote (e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Skill Version** (always print `Skill: blind-game-critique v2.5` matching this file's `version` field so test runs are traceable), automated check summary, and live browser console error count.
+1. **Title & Build Header:** Build commit/branch, sync status against the remote (e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Review Mode** (`Single Agent`, `Focused Deep Dive (<area>)`, or `Specialist Swarm`), **Skill Version** (always print `Skill: blind-game-critique v2.6` matching this file's `version` field so test runs are traceable), automated check summary, and live browser console error count.
 2. **Executive Scorecard Table:** Benchmarks named up front, followed by a 5-column 10-point scorecard table across all criteria plus an overall readiness bottom row:
    - Exact columns: `| Dimension | Score | Verdict | Biggest Strength | Biggest Gap to AAA |`
    - Always format `Score` to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole numbers) for every dimension and the overall row.

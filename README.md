@@ -16,6 +16,7 @@ Both skills prevent that by enforcing:
 - **Strict blindness to internal history** — no PRDs, design docs, specs, audits, commit logs, developer comments, hidden flags, or raw internal constants.
 - **Live headless capture** — builds and serves the production bundle (or opens the live deployed URL), drives it with headless Chromium across desktop, compact laptop, and mobile portrait viewports, and measures real cold-load bytes, request counts, and live console/network errors.
 - **Commercial benchmarking** — scores the product out of 10 across nine domain-specific dimensions against named commercial leaders.
+- **Flexible review modes** — supports a fast **Single Agent** pass, a **Focused Deep Dive** into 1–2 specific areas, or a **Specialist Swarm** (4 parallel specialists plus a coordinator sharing one production build) when you want deeper transition-level coverage.
 - **Visual report output** — delivers a structured markdown report (sidebar artifact in Antigravity, untracked markdown report in Claude Code / Codex) with embedded screenshots, a verified-vs-unverified boundary, a cold-load asset table, and a three-tier finish-line action plan.
 
 ## Installation
