@@ -6,7 +6,7 @@ Agent skills for **Antigravity**, **Claude Code**, and **Codex** that conduct st
 
 - **`blind-game-critique`** (`skills/blind-game-critique/SKILL.md`) — Player-experience-only critique of any game against commercial indie and AAA genre leaders.
 - **`blind-app-critique`** (`skills/blind-app-critique/SKILL.md`) — User-experience-only critique of any interactive non-game app (web app, SaaS, mobile/PWA, or desktop) against commercial category leaders.
-- **`blind-website-critique`** (`skills/blind-website-critique/SKILL.md`) — Visitor-experience-only critique of any standalone website (marketing site, landing page, company/studio site, portfolio, storefront, or content site) against top brand and conversion leaders.
+- **`blind-website-critique`** (`skills/blind-website-critique/SKILL.md`) — Visitor-experience-only critique of any standalone website (marketing site, landing page, company/studio site, portfolio, storefront, or content site) against top brand, conversion, SEO, and GEO (AI discoverability) leaders.
 
 ## Why These Skills Exist
 

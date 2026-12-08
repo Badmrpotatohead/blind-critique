@@ -1,14 +1,15 @@
 ---
 name: blind-website-critique
-version: "2.7"
+version: "2.8"
 description: >-
   Conduct a blind, visitor-experience-only critique of a website (marketing
   site, landing page, studio or company site, portfolio, storefront, or content
   site) on its latest live production build or deployed URL and deliver a
-  visual sidebar artifact with embedded headless screenshots, measured load and
-  web-vital metrics, commercial benchmarks, and a tiered action plan. Use when
-  the user asks for a website critique, landing page review, conversion audit,
-  brand site review, or best-in-class evaluation of a standalone website.
+  visual sidebar artifact with embedded headless screenshots, measured load,
+  web-vital, SEO, and GEO (AI discoverability) metrics, commercial benchmarks,
+  and a tiered action plan. Use when the user asks for a website critique,
+  landing page review, conversion audit, brand site review, or best-in-class
+  evaluation of a standalone website.
 ---
 
 # Blind Website Critique
@@ -32,12 +33,12 @@ Before syncing or building, determine the **Review Mode**:
 - If running unattended, scheduled, or non-interactively, default directly to **Single Agent** without blocking.
 - Otherwise, in an interactive chat where no mode was specified, ask briefly which mode the user wants before starting:
   1. **Single Agent (Default)** — One critic walks the full website and produces the complete 9-dimension scorecard and action plan (fastest for routine checks).
-  2. **Focused Deep Dive** — One critic drills step-by-step into 1–2 user-chosen areas (e.g., above-the-fold messaging & conversion, editorial & responsive polish, navigation & inner pages, or speed/SEO/share readiness) to catch cross-viewport or funnel friction that broad passes miss. Score only the inspected dimension(s) and mark uninspected dimensions `Out of scope (focused pass)`.
+  2. **Focused Deep Dive** — One critic drills step-by-step into 1–2 user-chosen areas (e.g., above-the-fold messaging & conversion, editorial & responsive polish, navigation & inner pages, or speed/SEO/GEO/share readiness) to catch cross-viewport or funnel friction that broad passes miss. Score only the inspected dimension(s) and mark uninspected dimensions `Out of scope (focused pass)`.
   3. **Specialist Swarm (4 Specialists + Coordinator)** — Best for major launches, rebrands, or post-redesign audits. The coordinator performs git sync, builds and serves the production bundle **once** (or verifies the target URL), measures cold-load metrics, and dispatches **4 parallel specialist reviewers** against that single running URL (all bound by Section 1 Strict Blindness Rules; never rebuild per agent):
      - **Pod 1 — Positioning, Copy & Conversion Funnel:** Above-the-fold first-5-seconds clarity, headline/subhead punch, scroll narrative, objection handling, CTA hierarchy, pricing/offer clarity, and lead-capture, contact, or checkout flow across target viewports.
      - **Pod 2 — Navigation, Inner Pages & Trust Signals:** Header/footer navigation, mobile drawer/menu, key inner pages (about, pricing, product/services, case studies, blog/docs, legal, 404), social proof, credibility evidence, broken links, and form validation/error states.
      - **Pod 3 — Art Direction, Typography & Responsive Craft:** Brand distinctiveness, visual hierarchy, editorial rhythm, imagery/media quality, spacing, alignment, overflow/clipping, sticky headers, and scroll/hover polish across every in-scope viewport.
-     - **Pod 4 — Speed, Web Vitals, Accessibility & Discoverability:** Cold-load weight, FCP/LCP/CLS visual stability, image/font/video optimization, keyboard/focus and contrast legibility, semantic headings and alt text, page titles/meta descriptions, canonical/robots/sitemap, and Open Graph / Twitter share cards.
+     - **Pod 4 — Speed, Web Vitals, Accessibility, SEO & GEO:** Cold-load weight, FCP/LCP/CLS visual stability, image/font/video optimization, keyboard/focus and contrast legibility, semantic headings and alt text, page titles/meta descriptions, canonical/robots/sitemap, Open Graph / Twitter share cards, and GEO / AI discoverability (raw no-JS HTML readability, `/llms.txt`, `robots.txt` AI crawler access, valid `JSON-LD` structured data, and quotable fact clarity).
      - **Coordinator Synthesis:** Evaluates holistic dimensions (**Positioning, Messaging & First-5-Seconds Clarity**, **Conversion Architecture & Funnel Friction**, **Trust, Proof & Credibility Signals**), deduplicates overlapping findings, resolves contradictions where a specialist asks for extra badges, banners, or copy that dilute editorial restraint, and writes the single unified scorecard, report, and archive.
 
 ## 3. Preparation & Live Capture (Headless Only)
@@ -62,7 +63,9 @@ Before syncing or building, determine the **Review Mode**:
      3. Primary conversion action (CTA destination, contact/waitlist/newsletter form, booking flow, or cart/checkout path up to live payment submission)
      4. Key inner pages reachable from primary navigation and footer (product/services, pricing, about, portfolio/case studies, blog/docs, FAQ, legal/privacy, plus an invalid path to inspect the 404 experience)
      5. Interactive states: mobile navigation drawer, dropdowns, tabs/accordions, modals, carousels, form validation/error states, and anchor/internal links
-     6. Live DOM & discoverability inspection on rendered pages: `<title>`, meta description, heading hierarchy (`h1`–`h3`), `alt` text coverage, `og:*` and `twitter:*` tags (and confirm referenced share images return HTTP 200), favicon, `robots.txt` / `sitemap.xml` (when served), broken images (`naturalWidth === 0`), and dead links
+     6. Live DOM, SEO, GEO (AI Discoverability) & Share inspection on rendered and raw responses:
+        - **SEO & Share:** `<title>`, meta description, canonical URL, heading hierarchy (`h1`–`h3`), `alt` text coverage, `og:*` and `twitter:*` tags (confirming referenced share images return HTTP 200), favicon, `robots.txt` / `sitemap.xml`, broken images (`naturalWidth === 0`), and dead links.
+        - **GEO & AI Accessibility:** Fetch raw HTML without executing JavaScript (e.g., `fetch`/`curl`) to verify whether core value prop, facts, pricing, and links are readable by non-JS AI crawlers/fetchers rather than trapped behind an empty SPA shell, canvas, or click-only drawer; check `/llms.txt` (and `/llms-full.txt` if present) for clean Markdown structure and valid links; inspect `robots.txt` for AI search/retrieval crawler rules (`OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `Claude-SearchBot`, `ClaudeBot`, `GPTBot`); validate `<script type="application/ld+json">` Schema.org entities (`Organization`, `SoftwareApplication`, `Product`, `FAQPage`, `Offer`, etc.) against visible copy; and evaluate whether key facts (what it is, who it is for, pricing, differentiators) are stated in clean, direct, quotable text with semantic HTML (`<main>`, `<article>`, lists/tables) free of hidden-text leaks.
    - Record real cold-load network & web-vital metrics: total transfer bytes, decoded bytes, request count, largest blocking assets, FCP / LCP / CLS / interactive readiness, failed network requests (4xx/5xx), broken images, and any browser console or uncaught page errors.
 4. **Stage evidence for the report:** Save or copy every screenshot you cite into an `evidence/` folder alongside the critique report (in Antigravity, `<artifactDir>/evidence/`) so every embedded image renders cleanly.
 
@@ -97,13 +100,13 @@ Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 
 6. **Trust, Proof & Credibility Signals** — Concrete evidence backing claims (real product visuals, demos, work samples, testimonials, logos, pricing/team transparency, legal/contact clarity) and absence of broken links or live errors.
 7. **Information Architecture, Navigation & Inner Pages** — Header/footer clarity, mobile menu ergonomics, content findability, consistency across secondary pages, and graceful 404/edge-state handling.
 8. **Performance, Load Speed & Core Web Vitals** — Measured cold-load transfer weight, request count, image/font/video bottlenecks, FCP/LCP/CLS visual stability, and smooth scroll/interaction responsiveness.
-9. **Accessibility, SEO & Share Readiness** — Text contrast, keyboard/focus usability, semantic headings and image `alt` text, page titles/meta descriptions, Open Graph / Twitter share previews, favicon, and crawlability fundamentals.
+9. **Accessibility, SEO, GEO (AI Discoverability) & Share Readiness** — Text contrast, keyboard/focus usability, semantic headings and image `alt` text, titles/meta descriptions, Open Graph / Twitter share previews, favicon, crawlability (`robots.txt`, `sitemap.xml`), and AI readiness (raw no-JS HTML readability, `/llms.txt`, AI crawler access rules, valid `JSON-LD` structured data, and clear, self-contained, quotable facts that AI assistants and agents can extract accurately).
 
 ## 5. Report / Artifact Format
 
 Write the full report as a markdown document (`<site-slug>_critique.md`) — in Antigravity, save it as a user-facing sidebar artifact in the conversation's artifact directory; in Claude Code or Codex, save it (and its `evidence/` screenshots) in a clean non-tracked report folder (or wherever the user specifies) so the repo stays clean — with the following structure:
 
-1. **Title & Build Header:** Target URL or build commit/branch, sync status against the remote (if local, e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Review Mode** (`Single Agent`, `Focused Deep Dive (<area>)`, or `Specialist Swarm`), **Skill Version** (always print `Skill: blind-website-critique v2.7` matching this file's `version` field so test runs are traceable), automated check summary (if local), and live browser console / failed-network / broken-image error count.
+1. **Title & Build Header:** Target URL or build commit/branch, sync status against the remote (if local, e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Review Mode** (`Single Agent`, `Focused Deep Dive (<area>)`, or `Specialist Swarm`), **Skill Version** (always print `Skill: blind-website-critique v2.8` matching this file's `version` field so test runs are traceable), automated check summary (if local), and live browser console / failed-network / broken-image error count.
 2. **Executive Scorecard Table:** Benchmarks named up front, followed by a 5-column 10-point scorecard table across all criteria plus an overall readiness bottom row:
    - Exact columns: `| Dimension | Score | Verdict | Biggest Strength | Biggest Gap to Best-in-Class |`
    - Always format `Score` to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole numbers) for every dimension and the overall row.
@@ -111,10 +114,10 @@ Write the full report as a markdown document (`<site-slug>_critique.md`) — in 
    - Make `Biggest Strength` specific and concrete (what genuinely hits commercial quality today).
    - Make `Biggest Gap to Best-in-Class` pinpoint the single highest-leverage blocker holding that dimension back from top-tier commercial quality.
    - Include a bold final row for `Overall Commercial Readiness` summarizing the composite score, overall verdict, top standout strength, and top priority gaps.
-3. **Verification Boundary (`> [!IMPORTANT]`):** Explicitly separate (a) **Observed Live** (viewports, cold-load & web-vital capture, pages and conversion flows inspected, SEO/share tag checks, test runs), (b) **Owner-Verified** (any human-only checks signed off in `OWNER_VERIFIED.md` or the user's prompt, with date/commit — do not flag these as unverified gaps or launch blockers unless a concrete defect is observed live or the user asks for a re-check), and (c) **Unverified** (remaining checks not yet signed off, such as real-device touch/mobile feel, screen-reader audit, live email/CRM/checkout delivery, search-engine indexing/analytics, or real-visitor conversion testing).
+3. **Verification Boundary (`> [!IMPORTANT]`):** Explicitly separate (a) **Observed Live** (viewports, cold-load & web-vital capture, pages and conversion flows inspected, raw no-JS HTML / SEO / GEO / share tag checks, test runs), (b) **Owner-Verified** (any human-only checks signed off in `OWNER_VERIFIED.md` or the user's prompt, with date/commit — do not flag these as unverified gaps or launch blockers unless a concrete defect is observed live or the user asks for a re-check), and (c) **Unverified** (remaining checks not yet signed off, such as real-device touch/mobile feel, screen-reader audit, live email/CRM/checkout delivery, search-engine and AI-assistant live citation/ranking behavior, analytics, or real-visitor conversion testing).
 4. **Locked Owner Decisions (if any):** Record non-negotiable choices specified in the user's request or in `OWNER_VERIFIED.md`, and do not recommend reversing them.
 5. **Deep-Dive Sections:** One section per rubric dimension with embedded screenshots (`![Caption](/absolute/path/to/evidence/file.png)`), what hits commercial quality, and concrete defects tied to specific captures.
-6. **Cold-Load Asset, Web Vitals & Discoverability Table:** Measured top assets with size, FCP/LCP/CLS readings, request/error notes, SEO/Open Graph check results, and concrete optimization targets.
+6. **Cold-Load Asset, Web Vitals, SEO & GEO Discoverability Table:** Measured top assets with size, FCP/LCP/CLS readings, request/error notes, SEO/Open Graph check results, and GEO/AI-readability status (raw no-JS HTML completeness, `/llms.txt`, `robots.txt` AI crawler policy, `JSON-LD` schemas), plus concrete optimization targets.
 7. **Prioritized Action Plan:**
    - **Tier 0 — Must-Fix Before Launch** (broken links/forms/images, severe mobile/layout collisions, unclear or obstructed primary CTA, major trust killers, missing critical metadata; write `None — launch-ready` if no true blockers exist)
    - **Tier 1 — High-Impact Polish** (raises perceived brand quality, visual craft, and conversion a full grade)
