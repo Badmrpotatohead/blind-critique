@@ -1,17 +1,18 @@
 # blind-critique
 
-Agent skills for **Antigravity**, **Claude Code**, and **Codex** that conduct strict, blind, live-experience-only critiques of shipped games and non-game apps on their latest production build or deployed URL.
+Agent skills for **Antigravity**, **Claude Code**, and **Codex** that conduct strict, blind, live-experience-only critiques of shipped games, interactive apps, and websites on their latest production build or deployed URL.
 
 ## Included Skills
 
 - **`blind-game-critique`** (`skills/blind-game-critique/SKILL.md`) — Player-experience-only critique of any game against commercial indie and AAA genre leaders.
-- **`blind-app-critique`** (`skills/blind-app-critique/SKILL.md`) — User-experience-only critique of any non-game app (web, SaaS, mobile/PWA, or desktop) against commercial category leaders.
+- **`blind-app-critique`** (`skills/blind-app-critique/SKILL.md`) — User-experience-only critique of any interactive non-game app (web app, SaaS, mobile/PWA, or desktop) against commercial category leaders.
+- **`blind-website-critique`** (`skills/blind-website-critique/SKILL.md`) — Visitor-experience-only critique of any standalone website (marketing site, landing page, company/studio site, portfolio, storefront, or content site) against top brand and conversion leaders.
 
 ## Why These Skills Exist
 
 When an AI reviews a product by reading the repository, it picks up code-reading bias: it resurrects shelved experiments sitting behind developer flags, second-guesses internal constants or architecture a user never sees, and echoes old design docs instead of judging what is actually on screen.
 
-Both skills prevent that by enforcing:
+All three skills prevent that by enforcing:
 
 - **Strict blindness to internal history** — no PRDs, design docs, specs, audits, commit logs, developer comments, hidden flags, or raw internal constants.
 - **Live headless capture** — automatically syncs to the latest remote default branch (using a clean temporary worktree whenever your local checkout is on a feature branch, dirty, or diverged so your local work is never touched), builds and serves the production bundle (or opens the live deployed URL), drives it with headless Chromium across desktop, compact laptop, and mobile portrait viewports, and measures real cold-load bytes, request counts, and live console/network errors.
@@ -23,7 +24,7 @@ Both skills prevent that by enforcing:
 
 ### Using the Skills CLI
 
-Install either or both skills from this repository:
+Install any or all skills from this repository:
 
 ```bash
 npx skills add Badmrpotatohead/blind-critique
@@ -47,9 +48,13 @@ In a web, SaaS, mobile, or desktop app repository (or with a live URL), ask your
 
 > Do a blind app critique of this app on its latest production build.
 
+In a website repository (or with a live marketing, studio, portfolio, storefront, or landing page URL), ask your agent:
+
+> Do a blind website critique of this site on its latest production build.
+
 ### Owner Verification Sign-Offs (`OWNER_VERIFIED.md`)
 
-Both skills stay blind to design docs and internal history, but will check an optional `OWNER_VERIFIED.md` file in the repository root for human-only checks you have already signed off on (such as audio mix by human ear, real-device testing, or locked product decisions) so future critiques move them out of the unverified bucket.
+All three skills stay blind to design docs and internal history, but will check an optional `OWNER_VERIFIED.md` file in the repository root for human-only checks you have already signed off on (such as audio mix by human ear, real-device testing, or locked product decisions) so future critiques move them out of the unverified bucket.
 
 ```markdown
 # Owner Verified
@@ -59,7 +64,7 @@ Both skills stay blind to design docs and internal history, but will check an op
 
 ### Text-Only Critique History (`critiques/`)
 
-After delivering the visual report with embedded screenshots, each review saves a lightweight **text-only** copy (screenshots stripped) to `critiques/YYYY-MM-DD_<model>_<commit>.md` inside the target repo. Both skills explicitly forbid reading `critiques/` during a review so historical logs never bias future blind scores.
+After delivering the visual report with embedded screenshots, each review saves a lightweight **text-only** copy (screenshots stripped) to `critiques/YYYY-MM-DD_<model>_<commit>.md` inside the target repo. All three skills explicitly forbid reading `critiques/` during a review so historical logs never bias future blind scores.
 
 ## License
 

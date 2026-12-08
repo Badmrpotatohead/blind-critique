@@ -2,12 +2,14 @@
 name: blind-app-critique
 version: "2.7"
 description: >-
-  Conduct a blind, user-experience-only critique of a non-game app (web, SaaS,
-  mobile/PWA, or desktop) on its latest live production build or deployed URL
-  and deliver a visual sidebar artifact with embedded headless screenshots,
-  measured load metrics, commercial benchmarks, and a tiered action plan. Use
-  when the user asks for an app critique, product review, UX audit, design
-  critique, or best-in-class evaluation of any non-game app or website.
+  Conduct a blind, user-experience-only critique of an interactive non-game app
+  (web app, SaaS, mobile/PWA, or desktop) on its latest live production build
+  or deployed URL and deliver a visual sidebar artifact with embedded headless
+  screenshots, measured load metrics, commercial benchmarks, and a tiered action
+  plan. Use when the user asks for an app critique, product review, UX audit,
+  design critique, or best-in-class evaluation of an interactive non-game app
+  (for marketing, company, portfolio, storefront, or landing websites, use
+  blind-website-critique).
 ---
 
 # Blind App Critique
