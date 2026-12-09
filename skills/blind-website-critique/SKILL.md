@@ -1,6 +1,6 @@
 ---
 name: blind-website-critique
-version: "2.8"
+version: "2.9"
 description: >-
   Conduct a blind, visitor-experience-only critique of a website (marketing
   site, landing page, studio or company site, portfolio, storefront, or content
@@ -106,7 +106,7 @@ Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 
 
 Write the full report as a markdown document (`<site-slug>_critique.md`) — in Antigravity, save it as a user-facing sidebar artifact in the conversation's artifact directory; in Claude Code or Codex, save it (and its `evidence/` screenshots) in a clean non-tracked report folder (or wherever the user specifies) so the repo stays clean — with the following structure:
 
-1. **Title & Build Header:** Target URL or build commit/branch, sync status against the remote (if local, e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Review Mode** (`Single Agent`, `Focused Deep Dive (<area>)`, or `Specialist Swarm`), **Skill Version** (always print `Skill: blind-website-critique v2.8` matching this file's `version` field so test runs are traceable), automated check summary (if local), and live browser console / failed-network / broken-image error count.
+1. **Title & Build Header:** Target URL or build commit/branch, sync status against the remote (if local, e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Review Mode** (`Single Agent`, `Focused Deep Dive (<area>)`, or `Specialist Swarm`), **Skill Version** (always print `Skill: blind-website-critique v2.9` matching this file's `version` field so test runs are traceable), automated check summary (if local), and live browser console / failed-network / broken-image error count.
 2. **Executive Scorecard Table:** Benchmarks named up front, followed by a 5-column 10-point scorecard table across all criteria plus an overall readiness bottom row:
    - Exact columns: `| Dimension | Score | Verdict | Biggest Strength | Biggest Gap to Best-in-Class |`
    - Always format `Score` to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole numbers) for every dimension and the overall row.
@@ -118,7 +118,7 @@ Write the full report as a markdown document (`<site-slug>_critique.md`) — in 
 4. **Locked Owner Decisions (if any):** Record non-negotiable choices specified in the user's request or in `OWNER_VERIFIED.md`, and do not recommend reversing them.
 5. **Deep-Dive Sections:** One section per rubric dimension with embedded screenshots (`![Caption](/absolute/path/to/evidence/file.png)`), what hits commercial quality, and concrete defects tied to specific captures.
 6. **Cold-Load Asset, Web Vitals, SEO & GEO Discoverability Table:** Measured top assets with size, FCP/LCP/CLS readings, request/error notes, SEO/Open Graph check results, and GEO/AI-readability status (raw no-JS HTML completeness, `/llms.txt`, `robots.txt` AI crawler policy, `JSON-LD` schemas), plus concrete optimization targets.
-7. **Prioritized Action Plan:**
+7. **Prioritized Action Plan:** Use **one continuous sequential numbering across all tiers** (`1, 2, 3, …` — never restart at `1` on a new tier) so every item has a unique number (e.g., "item 9" instead of "Tier 2, item 3"):
    - **Tier 0 — Must-Fix Before Launch** (broken links/forms/images, severe mobile/layout collisions, unclear or obstructed primary CTA, major trust killers, missing critical metadata; write `None — launch-ready` if no true blockers exist)
    - **Tier 1 — High-Impact Polish** (raises perceived brand quality, visual craft, and conversion a full grade)
    - **Tier 2 — Post-Launch / Growth Multipliers** (deeper proof/case studies, content/SEO expansion, interactive demos, funnel experiments)
