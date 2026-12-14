@@ -1,6 +1,6 @@
 ---
 name: blind-game-critique
-version: "2.9"
+version: "2.10"
 description: >-
   Conduct a blind, player-experience-only critique of a game on its latest live
   production build and deliver a visual sidebar artifact with embedded headless
@@ -61,7 +61,10 @@ Before syncing or building, determine the **Review Mode**:
      4. Mid-action gameplay (core loop under pressure)
      5. Menus, settings, drawers, and overlays
      6. Victory / defeat / results screen
+   - **Use a fresh browser profile for every viewport run** (empty localStorage, cookies and cache). A profile carried over from an earlier run hides first-visit content such as intro comics, tutorials and consent banners, and makes later viewports look broken when they are not. If the capture tool cannot reset its profile between runs, add a fresh query string or clear storage before each run. If you still cannot guarantee a fresh profile, do not file a first-visit finding for that run.
    - Record real cold-load network metrics: total transfer bytes, decoded bytes, request count, largest blocking assets, and any browser console or page errors.
+   - **Request-log evidence rule for load findings:** Every load, weight or asset finding must name the exact files the browser actually requested, with their transfer size and the moment they were fetched (title, tutorial, first 2 minutes, later). This comes from the captured request log, never from estimates, folder sizes, or guesses about what a total "probably" contains. Before recommending lazy-loading, splitting or deferring something, check the request log for whether it is already loaded on demand: if a file type (locale files, voice lines, videos, later-level models) shows up only when it is used, or only for the active language, it is already lazy and must not be flagged. Break the session download down by asset type (models, audio/music, voice, video, scripts, locales, images) from the log, and attribute weight only to types that actually appear in it. A load finding without request-log evidence must not dock a score; list it as Unverified instead.
+   - **Check for standard controls before flagging their absence.** Before claiming a missing zoom, camera, skip or input option, try the platform's standard gestures and keys (scroll wheel and pinch to zoom, Esc/P to pause, drag versus tap). Report an absent control only after trying these.
 4. **Stage evidence for the report:** Save or copy every screenshot you cite into an `evidence/` folder alongside the critique report (in Antigravity, `<artifactDir>/evidence/`) so every embedded image renders cleanly.
 
 ## 4. Evaluation Rubric — Adversarial Commercial-Buyer Frame
@@ -101,7 +104,7 @@ Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 
 
 Write the full report as a markdown document (`<game-slug>_critique.md`) — in Antigravity, save it as a user-facing sidebar artifact in the conversation's artifact directory; in Claude Code or Codex, save it (and its `evidence/` screenshots) in a clean non-tracked report folder (or wherever the user specifies) so the repo stays clean — with the following structure:
 
-1. **Title & Build Header:** Build commit/branch, sync status against the remote (e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Review Mode** (`Single Agent`, `Focused Deep Dive (<area>)`, or `Specialist Swarm`), **Skill Version** (always print `Skill: blind-game-critique v2.9` matching this file's `version` field so test runs are traceable), automated check summary, and live browser console error count.
+1. **Title & Build Header:** Build commit/branch, sync status against the remote (e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Review Mode** (`Single Agent`, `Focused Deep Dive (<area>)`, or `Specialist Swarm`), **Skill Version** (always print `Skill: blind-game-critique v2.10` matching this file's `version` field so test runs are traceable), automated check summary, and live browser console error count.
 2. **Executive Scorecard Table:** Benchmarks named up front, followed by a 5-column 10-point scorecard table across all criteria plus an overall readiness bottom row:
    - Exact columns: `| Dimension | Score | Verdict | Biggest Strength | Biggest Gap to AAA |`
    - Always format `Score` to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole numbers) for every dimension and the overall row.
@@ -112,7 +115,7 @@ Write the full report as a markdown document (`<game-slug>_critique.md`) — in 
 3. **Verification Boundary (`> [!IMPORTANT]`):** Explicitly separate (a) **Observed Live** (viewports, cold-load capture, test runs), (b) **Owner-Verified** (any human-only checks signed off in `OWNER_VERIFIED.md` or the user's prompt, with date/commit — do not flag these as unverified gaps or launch blockers unless a concrete defect is observed live or the user asks for a re-check), and (c) **Unverified** (remaining human-only checks not yet signed off, such as audio mix by human ear, physical touch/controller feel, real mobile device memory, or outside human playtesting).
 4. **Locked Owner Decisions (if any):** Record non-negotiable choices specified in the user's request or in `OWNER_VERIFIED.md`, and do not recommend reversing them.
 5. **Deep-Dive Sections:** One section per rubric dimension with embedded screenshots (`![Caption](/absolute/path/to/evidence/file.png)`), what hits commercial quality, and concrete defects tied to specific captures.
-6. **Cold-Load Asset Table:** Measured top assets with size and concrete optimization targets.
+6. **Cold-Load Asset Table:** Measured top assets from the request log, with transfer size, when each was fetched, whether it is already loaded on demand, and concrete optimization targets only for assets that are not.
 7. **Prioritized Action Plan:** Use **one continuous sequential numbering across all tiers** (`1, 2, 3, …` — never restart at `1` on a new tier) so every item has a unique number (e.g., "item 9" instead of "Tier 2, item 3"):
    - **Tier 0 — Must-Fix Before Launch** (blocking visual defects, onboarding collisions, critical load/funnel issues; write `None — launch-ready` if no true blockers exist)
    - **Tier 1 — High-Impact Polish** (raises perceived quality a full grade)
