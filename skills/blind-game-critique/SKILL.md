@@ -1,6 +1,7 @@
 ---
 name: blind-game-critique
-version: "2.10"
+metadata:
+  version: "2.11"
 description: >-
   Conduct a blind, player-experience-only critique of a game on its latest live
   production build and deliver a visual sidebar artifact with embedded headless
@@ -100,12 +101,34 @@ Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 
 8. **Loading & Platform Readiness** — Measured cold-load weight, request count, asset bottlenecks, and target-device fit.
 9. **Market Value, Pricing & Platform Placement** — Realistic price band, best launch channels, competitive positioning, and funnel fit.
 
-## 5. Report / Artifact Format
+## 5. Editorial standard for every review mode
+
+Write for someone deciding whether to buy the game and the team deciding what to improve. Give the reader a coherent account of playing it. Apply this standard to the first draft, including work delegated to Astra or another reviewer. Pass these instructions to each critic. In a swarm, synthesize one voice across the report.
+
+- **Open with a buying decision.** After the build header, give a short, candid verdict grounded in a memorable moment of play. Explain what earned another session or made you want to quit, and which change would most affect that judgment. In a focused review, limit the verdict to the experience tested.
+- **Tell the reader what happened and why it mattered.** Open each scored dimension with a substantive assessment. Follow a decision, expectation or obstacle through its consequence. Explain how it affected play, what earned the score and where a genre leader sets a higher bar. Connect related observations in natural paragraphs. Use short bold leads for distinct findings and tables for comparisons. Avoid a repeated series of tiny labels, isolated sentences or a play-by-play inventory of captures.
+- **Keep proof close without interrupting the argument.** Make the player, game or mechanic the subject of the sentence. Keep decisive numbers in the prose. Put exact screenshot filenames in a compact *Evidence* line immediately after the relevant passage or action, separate from the image markup so references survive archiving. Group related screenshots after the explanation with descriptive captions that tell readers what to look for. Keep multiple relevant views and before/after sequences when available. Never split a finding from its consequence with a wall of screenshots.
+- **Preserve depth.** In full reviews, explore secondary modes, later challenges, menus, progression and results before scoring. State what you could not reach. Measure first paint, time to a usable action, frame pacing and network weight where possible. Explain the felt effect in plain language and keep detailed samples, conditions, request records and asset tables in a technical appendix. Label proxies, distinguish hardware from software rendering and separate observation from inference. Never cut evidence, coverage or uncertainty for brevity.
+- **Make recommendations actionable.** Explain the player problem, propose a specific change and say how to verify it in the affected situation. Link each item to its captures or measurements. Keep the reasoning readable without opening those files.
+
+### Example of the intended voice
+
+Illustrative only. Use the current playthrough's evidence and never consult prior reviews for style.
+
+> Building the gate cost ten of my 21 gold. Staffing its tower took another ten and a recruit, leaving me with one coin. Suddenly I wanted to head straight back out to fight, even though that meant leaving my new defenses to hold the road alone. The opening teaches the risk of expanding by making the next trip tempting.
+>
+> *Evidence · loot.png · gate.png · tower.png*
+
+### Final editorial check
+
+Read the text-only draft with the images and evidence lines hidden. Can a reader follow the key moments, understand each score and explain the proposed fixes? Rewrite passages that depend on filenames, repeat the scorecard or read like test notes. Then verify every reference against the staged captures and request logs. Confirm the archive retains the same findings, numbers, qualifications, evidence references and actions as the illustrated report. Editing must never change a score or invent player experience.
+
+## 6. Report / Artifact Format
 
 Write the full report as a markdown document (`<game-slug>_critique.md`) — in Antigravity, save it as a user-facing sidebar artifact in the conversation's artifact directory; in Claude Code or Codex, save it (and its `evidence/` screenshots) in a clean non-tracked report folder (or wherever the user specifies) so the repo stays clean — with the following structure:
 
-1. **Title & Build Header:** Build commit/branch, sync status against the remote (e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Review Mode** (`Single Agent`, `Focused Deep Dive (<area>)`, or `Specialist Swarm`), **Skill Version** (always print `Skill: blind-game-critique v2.10` matching this file's `version` field so test runs are traceable), automated check summary, and live browser console error count.
-2. **Executive Scorecard Table:** Benchmarks named up front, followed by a 5-column 10-point scorecard table across all criteria plus an overall readiness bottom row:
+1. **Title & Build Header:** Build commit/branch, sync status against the remote (e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Review Mode** (`Single Agent`, `Focused Deep Dive (<area>)`, or `Specialist Swarm`), **Skill Version** (always print `Skill: blind-game-critique v2.11` matching this file's `metadata.version` field so test runs are traceable), automated check summary, and live browser console error count.
+2. **Executive Verdict and Scorecard:** Follow the opening verdict with the named benchmarks and a 5-column 10-point scorecard table across all criteria plus an overall readiness bottom row:
    - Exact columns: `| Dimension | Score | Verdict | Biggest Strength | Biggest Gap to AAA |`
    - Always format `Score` to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole numbers) for every dimension and the overall row.
    - Keep `Verdict` short and punchy (2–5 words, e.g., `Flagship differentiator`, `Strong, close`, `Biggest launch risk`).
@@ -114,12 +137,13 @@ Write the full report as a markdown document (`<game-slug>_critique.md`) — in 
    - Include a bold final row for `Overall AAA Readiness` summarizing the composite score, overall verdict, top standout strength, and top priority gaps.
 3. **Verification Boundary (`> [!IMPORTANT]`):** Explicitly separate (a) **Observed Live** (viewports, cold-load capture, test runs), (b) **Owner-Verified** (any human-only checks signed off in `OWNER_VERIFIED.md` or the user's prompt, with date/commit — do not flag these as unverified gaps or launch blockers unless a concrete defect is observed live or the user asks for a re-check), and (c) **Unverified** (remaining human-only checks not yet signed off, such as audio mix by human ear, physical touch/controller feel, real mobile device memory, or outside human playtesting).
 4. **Locked Owner Decisions (if any):** Record non-negotiable choices specified in the user's request or in `OWNER_VERIFIED.md`, and do not recommend reversing them.
-5. **Deep-Dive Sections:** One section per rubric dimension with embedded screenshots (`![Caption](/absolute/path/to/evidence/file.png)`), what hits commercial quality, and concrete defects tied to specific captures.
-6. **Cold-Load Asset Table:** Measured top assets from the request log, with transfer size, when each was fetched, whether it is already loaded on demand, and concrete optimization targets only for assets that are not.
-7. **Prioritized Action Plan:** Use **one continuous sequential numbering across all tiers** (`1, 2, 3, …` — never restart at `1` on a new tier) so every item has a unique number (e.g., "item 9" instead of "Tier 2, item 3"):
+5. **Deep-Dive Sections:** Give each reviewed dimension a heading with its score to one decimal place. Follow the opening assessment with **What hits commercial quality** and **What holds it back from 9.0+**. Embed the relevant captures (`![Caption](/absolute/path/to/evidence/file.png)`) using the editorial standard above. Honor the focused-pass and no-defect rules.
+6. **Prioritized Action Plan:** Use **one continuous sequential numbering across all tiers** (`1, 2, 3, …` — never restart at `1` on a new tier) so every item has a unique number (e.g., "item 9" instead of "Tier 2, item 3"):
    - **Tier 0 — Must-Fix Before Launch** (blocking visual defects, onboarding collisions, critical load/funnel issues; write `None — launch-ready` if no true blockers exist)
    - **Tier 1 — High-Impact Polish** (raises perceived quality a full grade)
    - **Tier 2 — Post-Launch / V1.1 Multipliers** (retention hooks, expansion levers, marketing kits)
+7. **Technical Appendix:** Include the measurement details and limitations from Section 5.
+   - **Cold-Load Asset Table:** Measured top assets from the request log, with transfer size, when each was fetched, whether it is already loaded on demand, and concrete optimization targets only for assets that are not.
 
 After writing the artifact, also save a **text-only** archive copy (all embedded screenshot image links stripped, keeping the full text, scorecard, asset table, and action plan) to `critiques/YYYY-MM-DD_<model-slug>_<short-hash>.md` in the target repository root so the repo keeps a lightweight, searchable history of critiques without bloating git with images. **Always commit and push that archive file to the target repository's default branch** — if you ran inside a clean temporary worktree (or if the main checkout is dirty, diverged, or on another branch), write the archive file inside a clean detached worktree off `origin/<default-branch>`, stage **only** that single `critiques/...md` file (never touch or commit unrelated working-tree changes), commit (`docs(critiques): archive blind critique (<short-hash>)`), push `HEAD:<default-branch>`, and remove the temporary worktree cleanly. If pushing is blocked (offline, no remote, or branch protection), keep the file in `critiques/` and tell the user it could not be pushed. Never read `critiques/` before conducting a review.
 
