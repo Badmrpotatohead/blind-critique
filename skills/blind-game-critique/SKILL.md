@@ -1,7 +1,7 @@
 ---
 name: blind-game-critique
 metadata:
-  version: "3.2"
+  version: "4.0"
 description: >-
   Conduct a blind, player-experience-only critique of a game on its latest live
   production build and deliver a visual sidebar artifact with embedded headless
@@ -32,14 +32,18 @@ Before syncing or building, determine the **Review Mode**:
 - Otherwise, in an interactive chat where no mode was specified, ask briefly which mode the user wants before starting:
   1. **Single Agent (Default)** — One critic walks the full game and produces the evidence-gated 10-dimension scorecard and action plan (fastest for routine checks).
   2. **Focused Deep Dive** — One critic drills step-by-step into 1–2 user-chosen areas (e.g., onboarding, HUD/responsive restraint, core pacing, or audio/feel) to catch sequential transition bugs that broad passes miss. Score only the inspected dimension(s) and mark uninspected dimensions `Out of scope (focused pass)`.
-  3. **Specialist Swarm (4 Specialists + Coordinator)** — Best for major milestones, launches, or post-overhaul audits. The coordinator performs git sync, builds the production bundle **once**, captures live screenshots and cold-load metrics via a **single** browser stream (offloaded to an own Orbit `browser.test@1` compute node when available, or strictly 1 sequential local headless browser at a time — **never** launch multiple concurrent headless browsers on the user's primary machine), and then dispatches **4 parallel blind specialist analysts** over the staged captures and telemetry (all bound by Section 1 Strict Blindness Rules; never rebuild per agent and never run parallel local WebGL browsers):
-     - **Pod 1 — Onboarding & First-Run Flow:** Title screen, every tutorial beat (desktop and mobile, with and without audio cues), first-90-seconds clarity, and handoff into real gameplay.
-     - **Pod 2 — Fun, Meaningful Gameplay, Balance, Pacing & Retention:** Compare player choices and outcomes under Section 4. Full runs/shifts under pressure, balance, difficulty curve, between-run progression, unlocks, secondary modes, and end-of-run screens.
-     - **Pod 3 — UI, HUD, Typography & Cross-Viewport Restraint:** Every menu, drawer, modal, overlay, notification stack, legibility, touch ergonomics, and layout collisions across every in-scope viewport.
-     - **Pod 4 — World Visuals, FX, Tactile Feel & Audio:** Cohesion, lighting, silhouettes, animation, readability at gameplay camera height, feedback on core verbs, and audio/voice consistency.
-     - **Coordinator Synthesis:** Supply the run records below to all specialists. Only the coordinator may assign final scores from actual team play. Request missing runs through the same browser or withhold the score. Evaluates holistic dimensions (**Originality & Design Identity**, **Loading & Platform Readiness**, **Market Value, Pricing & Platform Placement**), deduplicates overlapping findings, resolves contradictions where a specialist requests extra UI/prompts that hurt global restraint, and writes the single unified scorecard, report, and archive.
+  3. **Specialist Swarm (four specialists and a judge)** — One blind play lead captures a shared production build and raw play record under Section 3. Use fresh contexts with no inherited conversation, one game and edition per context. The play lead may return as judge after the four independent passes. Where slots are limited, run specialists in waves. Never substitute a role-played panel. Identify missing passes.
+     - **Skeptic** — Find the strongest reason to quit, the easiest strategy that bypasses the intended experience and contrary evidence. Challenge first-run clarity and the transition from learning to independent play.
+     - **Gameplay critic** — Reconstruct decisions, costs, alternatives, timing, recovery and changes across attempts. Test whether a familiar strategy stops working and whether new demands reward mastery.
+     - **Commercial critic** — Examine distinctiveness, session value, progression, secondary modes and replay. Name a close shipped peer and compare the same player activity. Separate breadth advertised from depth reached.
+     - **Presentation critic** — Examine world, HUD, usability across viewports, feedback, audio and measured performance during actual play. Identify where presentation changes a player's choices.
+     - **Judge** — Share raw inputs, outcomes, captures and telemetry only. Specialists work independently, each recording run IDs, strongest support, strongest objection, missing evidence, recommended design verdict and highest defensible bands in their remit. Never share another specialist's opinion until all four are locked. Assign final scores only after testing objections against evidence. Preserve material dissent and explain rejected claims. Do not average votes or assume that the harshest critic is right. Request missing play through the same lead. Use one unified report and archive.
+
+**Comparative reviews.** Freeze the rubric before play. Use neutral briefs with identical evidence demands. Withhold expected rankings, project maturity, development effort, previous scores, owner reactions, other games in the batch and their reports. Keep repository identities and build hashes for verification. Never suggest a result through examples. Lock each report before opening the comparison. Compare common supported dimensions and publish abstentions and contrary results. No quotas, rankings by default for missing evidence, or retroactive adjustments to match expectations.
 
 ## 3. Preparation & Live Capture (Headless Only)
+
+For native games use an isolated offscreen production build and supported player inputs. Apply the same evidence requirements. Mark browser metrics inapplicable, record native startup, frame pacing and build size where measurable. Never substitute a website, video or demo for the requested game. If interactive capture is blocked, preserve verified observations and withhold affected scores.
 
 1. **Sync to the latest commit and build locally (always):** When critiquing a repository, always critique the newest commit on the remote default branch built and served locally — never substitute a public production deployment URL unless the user explicitly asks to review that URL. If a public URL is explicitly requested alongside a repo, check whether its deployed commit matches the remote default branch and call out any mismatch up front instead of silently critiquing a stale deployment.
    - Run `git fetch` (never skip it; without it you cannot tell whether the checkout is behind).
@@ -108,6 +112,12 @@ Use `Unscored — <missing evidence>` for insufficient coverage, `Out of scope (
 - **Market value** requires demonstrated core play, progression where present, and direct use of any selling points relied upon. Keep price comparisons conditional. Withhold pricing and purchase recommendations when coverage is incomplete.
 - **Overall AAA Readiness** requires a full review, all applicable scores supported including Fun, and representative play across requested platforms and major modes. Use the lower of Fun & Meaningful Gameplay and the arithmetic mean of all applicable critic scores including Fun. Round once to one decimal and show the calculation. Otherwise give the design verdict, mark overall `Unscored`, name the missing play evidence and withhold purchase recommendations, launch verdicts and price targets. Never fill gaps with estimates.
 
+### Defend high scores
+
+Write the ordinary play diagnosis before looking for a number. For each score at 8.0 or above, include a compact challenge in that section. Name the specific player problem a genre leader solves, show comparable performance under pressure or on repeat here, give the strongest observed objection and explain why the next lower band understates the evidence. For 9.0 or above identify a repeatable advantage over the named leader and where it breaks down. If the case fails, use the highest demonstrated band. If underlying coverage is missing, withhold the score. Apply this to individual dimensions even when the composite is unavailable.
+
+For Fun, distinguish discovering the rule from playing after understanding it. Reuse the obvious successful strategy in a different situation and record what had to change. An 8 requires sustained involvement after novelty fades, a concrete adaptation with a meaningful consequence, and a convincing answer to the easiest successful shortcut. Show both runs. For a finite experience test a different passage or a changed approach that exposes comparable depth. For expressive games test the range and consequences of intentional expression. More content, sharper feedback, bigger rewards, faster repetition and technical polish alone earn no extra Fun points. Evaluate each game on its playable merits regardless of age or production budget.
+
 ### Commercial benchmarks
 
 Before scoring, anchor your 10-point ruler with **three named reference tiers** in this exact genre (do **not** use Metacritic scores, which compress into 70–85):
@@ -167,8 +177,8 @@ Read the text-only draft with the images and evidence lines hidden. Can a reader
 
 Write the full report as a markdown document (`<game-slug>_critique.md`) — in Antigravity, save it as a user-facing sidebar artifact in the conversation's artifact directory; in Claude Code or Codex, save it (and its `evidence/` screenshots) in a clean non-tracked report folder (or wherever the user specifies) so the repo stays clean — with the following structure:
 
-1. **Title & Build Header:** Build commit/branch, sync status against the remote (e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Review Mode** (`Single Agent`, `Focused Deep Dive (<area>)`, or `Specialist Swarm`), **Skill Version** (always print `Skill: blind-game-critique v3.2` matching this file's `metadata.version` field so test runs are traceable), automated check summary, and live browser console error count.
-2. **Executive Verdict and Scorecard:** Follow the opening verdict and route comparison with the named benchmarks and a 5-column 10-point scorecard table across all criteria plus an overall readiness bottom row:
+1. **Title & Build Header:** Build commit/branch, sync status against the remote (e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Review Mode** (`Single Agent`, `Focused Deep Dive (<area>)`, or `Specialist Swarm`), **Skill Version** (always print `Skill: blind-game-critique v4.0` matching this file's `metadata.version` field so test runs are traceable), automated check summary, and live browser console error count.
+2. **Executive Verdict and Scorecard:** In swarm mode add the four specialists’ findings and the judge’s resolution of disputed bands after the play record. Follow the opening verdict and route comparison with the named benchmarks and a 5-column 10-point scorecard table across all criteria plus an overall readiness bottom row:
    - Exact columns: `| Dimension | Score | Verdict | Biggest Strength | Biggest Gap to AAA |`
    - Only format eligible numeric scores to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole numbers) and use Section 4 status labels elsewhere, including the overall row.
    - Keep `Verdict` short and punchy (2–5 words, e.g., `Flagship differentiator`, `Strong, close`, `Biggest launch risk`).
