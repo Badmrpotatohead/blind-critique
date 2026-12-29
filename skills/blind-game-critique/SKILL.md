@@ -1,11 +1,11 @@
 ---
 name: blind-game-critique
 metadata:
-  version: "2.12"
+  version: "3.0"
 description: >-
   Conduct a blind, player-experience-only critique of a game on its latest live
   production build and deliver a visual sidebar artifact with embedded headless
-  screenshots, measured load metrics, commercial benchmarks, and a tiered action
+  screenshots, evidence of fun and meaningful play, measured load metrics, commercial benchmarks, and a tiered action
   plan. Use when the user asks for a game critique, critic review, playtest
   evaluation, or AAA-bar review of any game.
 ---
@@ -30,14 +30,14 @@ Before syncing or building, determine the **Review Mode**:
 - If the user already named a mode in their prompt (e.g., "single agent", "quick pass", "focus only on onboarding", "swarm", "specialist team"), use that mode directly without asking.
 - If running unattended, scheduled, or non-interactively, default directly to **Single Agent** without blocking.
 - Otherwise, in an interactive chat where no mode was specified, ask briefly which mode the user wants before starting:
-  1. **Single Agent (Default)** — One critic walks the full game and produces the complete 9-dimension scorecard and action plan (fastest for routine checks).
+  1. **Single Agent (Default)** — One critic walks the full game and produces the evidence-gated 10-dimension scorecard and action plan (fastest for routine checks).
   2. **Focused Deep Dive** — One critic drills step-by-step into 1–2 user-chosen areas (e.g., onboarding, HUD/responsive restraint, core pacing, or audio/feel) to catch sequential transition bugs that broad passes miss. Score only the inspected dimension(s) and mark uninspected dimensions `Out of scope (focused pass)`.
   3. **Specialist Swarm (4 Specialists + Coordinator)** — Best for major milestones, launches, or post-overhaul audits. The coordinator performs git sync, builds the production bundle **once**, captures live screenshots and cold-load metrics via a **single** browser stream (offloaded to an own Orbit `browser.test@1` compute node when available, or strictly 1 sequential local headless browser at a time — **never** launch multiple concurrent headless browsers on the user's primary machine), and then dispatches **4 parallel blind specialist analysts** over the staged captures and telemetry (all bound by Section 1 Strict Blindness Rules; never rebuild per agent and never run parallel local WebGL browsers):
      - **Pod 1 — Onboarding & First-Run Flow:** Title screen, every tutorial beat (desktop and mobile, with and without audio cues), first-90-seconds clarity, and handoff into real gameplay.
-     - **Pod 2 — Core Gameplay, Pacing & Retention:** Full runs/shifts under pressure, balance, difficulty curve, between-run progression, unlocks, secondary modes, and end-of-run screens.
+     - **Pod 2 — Fun, Meaningful Gameplay, Balance, Pacing & Retention:** Compare player choices and outcomes under Section 4. Full runs/shifts under pressure, balance, difficulty curve, between-run progression, unlocks, secondary modes, and end-of-run screens.
      - **Pod 3 — UI, HUD, Typography & Cross-Viewport Restraint:** Every menu, drawer, modal, overlay, notification stack, legibility, touch ergonomics, and layout collisions across every in-scope viewport.
      - **Pod 4 — World Visuals, FX, Tactile Feel & Audio:** Cohesion, lighting, silhouettes, animation, readability at gameplay camera height, feedback on core verbs, and audio/voice consistency.
-     - **Coordinator Synthesis:** Evaluates holistic dimensions (**Originality & Design Identity**, **Loading & Platform Readiness**, **Market Value, Pricing & Platform Placement**), deduplicates overlapping findings, resolves contradictions where a specialist requests extra UI/prompts that hurt global restraint, and writes the single unified scorecard, report, and archive.
+     - **Coordinator Synthesis:** Supply the run records below to all specialists. Only the coordinator may assign final scores from actual team play. Request missing runs through the same browser or withhold the score. Evaluates holistic dimensions (**Originality & Design Identity**, **Loading & Platform Readiness**, **Market Value, Pricing & Platform Placement**), deduplicates overlapping findings, resolves contradictions where a specialist requests extra UI/prompts that hurt global restraint, and writes the single unified scorecard, report, and archive.
 
 ## 3. Preparation & Live Capture (Headless Only)
 
@@ -68,16 +68,38 @@ Before syncing or building, determine the **Review Mode**:
    - **Check for standard controls before flagging their absence.** Before claiming a missing zoom, camera, skip or input option, try the platform's standard gestures and keys (scroll wheel and pinch to zoom, Esc/P to pause, drag versus tap). Report an absent control only after trying these.
 4. **Stage evidence for the report:** Save or copy every screenshot you cite into an `evidence/` folder alongside the critique report (in Antigravity, `<artifactDir>/evidence/`) so every embedded image and clickable screenshot link resolves cleanly.
 
-## 4. Evaluation Rubric — Adversarial Commercial-Buyer Frame
+## 4. Fun and meaningful gameplay come first
 
-Evaluate as a **skeptical paying player and rival studio critic** who just paid full price for this game on Steam or the App Store. Before scoring, anchor your 10-point ruler with **three named reference tiers** in this exact genre (do **not** use Metacritic scores, which compress into 70–85):
+For focused passes run only the relevant checks and never issue an overall score. For every mode, score only what the review team directly exercised on this build. The following rules override scorecard formatting and commercial prompts. Keep demo, full game, platform and mode coverage distinct. A full build cannot establish a demo's quality. Start at the requested player entry point.
+
+### Play before judging
+
+- **First encounter.** Follow the obvious prompts from a fresh start. Record the first moment player judgment, expression, discovery or execution changes something the player cares about. Count compulsory steps and measure the wait to that moment. If the experience ends first, say so. Distinguish a well-explained instruction from an interesting action.
+- **Compare attempts.** Play a complete representative loop through its outcome, then replay a comparable challenge through its outcome. Try minimal compliance (follow markers, repeat one action, ignore a supposedly important system or go idle after forced steps) against deliberate play. Name the alternative, what was at stake, and what actually changed in the world, feedback, success, cost or next decision. Flag differences in starting conditions. Test a mistake and recovery where possible.
+- **Go beyond the introduction.** Reach an independent challenge, see what progression changes and play the next challenge where offered. For a finite demo, play to its actual end. For open-ended games use a goal and its observable payoff. For linear, narrative, creative or low-pressure play compare routes, interpretations, expression, mastery or discovery across meaningful passages. A single button can support deep timing. Difficulty, branching and punishment are optional.
+- **Keep a play record.** For each attempt log a run ID, build or URL, mode, viewport and input, starting state, actions, observed outcome, furthest point and linked evidence. Disclose scripted inputs, retries, skips and acceleration. Use normal speed for feel and pacing. Never infer human enjoyment, voluntary return, attention or willingness to pay from automation.
+
+### Decide what earned a score
+
+Before writing the verdict, map **every numeric score** to run IDs and a specific observation in its section. Screenshots substantiate visible details only. Menus, promises, asset counts, tests, sign-offs and other builds cannot substitute for playing a feature. A failed attempt can prove a blocker, never the quality of what lies beyond it. In a swarm use the coordinator's recorded play and identify who played.
+
+Use `Unscored — <missing evidence>` for insufficient coverage, `Out of scope (focused pass)` for excluded areas and `N/A — <reason>` only for genuinely inapplicable dimensions. Keep useful partial findings. Never assign a default, zero, estimate or score range to unknowns. Name the exact next test. Scope observations to the devices, modes and stages exercised. Withhold a composite dimension when a material part is untested.
+
+- **Fun & Meaningful Gameplay** requires the comparison above and play beyond guidance if available. If the entire product is guided, compare attempts to the end and judge that limitation. Identify the strongest payoff, weakest stretch, whether inputs mattered, and what would make the next attempt interesting. Separate observed behavior from inferred appeal. If following orders or doing little delivers essentially the same experience and no engaging skill, expression or discovery remains, score below 5.0. Commercial scores require demonstrated engagement through play. For 9.0+ show sustained depth or evolving payoff across distinct situations against a named leader.
+- **Balance & Pacing** requires active play under representative demands and contrasting outcomes or challenge states. **Replayability & Retention** requires returning to play and observing what changes or repeats. Score demonstrated replay design only. Actual retention needs player data.
+- **Originality** requires using the distinguishing mechanic. **Onboarding** requires the actual first-run path through handoff or a demonstrated failure. Judge visual and interface dimensions in their live states, including play under load. **Effects, feel and audio** require triggering the actions and assessing their feedback, including listening if sound is material. An audio request proves delivery only. **Loading** requires measured runs. Never infer physical device feel from emulation.
+- **Market value** requires demonstrated core play, progression where present, and direct use of any selling points relied upon. Keep price comparisons conditional. Withhold pricing and purchase recommendations when coverage is incomplete.
+- **Overall AAA Readiness** is available only for a full review with all applicable dimensions supported, including Fun, and representative play across the requested platforms and major modes. Otherwise print `Unscored` with the missing evidence and withhold launch, purchase and whole-game verdicts. Never average away gaps. For eligible reviews take the lower of Fun and the arithmetic mean of all applicable scores including Fun, rounding once to one decimal. Show the calculation. Polish can never lift the verdict above play.
+
+### Commercial benchmarks
+
+Before scoring, anchor your 10-point ruler with **three named reference tiers** in this exact genre (do **not** use Metacritic scores, which compress into 70–85):
 - **~9.0 Benchmark (Genre Leader / Overwhelmingly Positive):** Name 2–3 commercial leaders players happily pay full price for (e.g., *Thronefall*, *Factorio*, *Bad North*, *Brawl Stars*).
 - **~7.0 Benchmark (Solid Shipped Indie / Mostly–Very Positive):** Name 1–2 real, feature-complete shipped indies with full menus, shipped art, and playable viewports, but visible polish or pacing flaws.
 - **~4.5 Benchmark (Game-Jam / Early Prototype / Mixed):** A functional playable build with placeholder/procedural art, missing screens (no title or results screen), or broken secondary viewports.
 
-On every dimension, ask: *if I paid full price for this right next to the 9.0 leaders, would I keep playing or hit Refund in fifteen minutes?*
+Compare what players actually do and why it stays interesting against those benchmarks. Use the commercial ladder only for eligible scores. A working prototype is a reference point, never a default. Apply each anchor to the dimension being judged.
 
-Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 / 10` — never whole-integer scores) using **commercial parity**, never school grades (where 70% is a polite C). Start every dimension at **`5.0`** (working prototype baseline) — **never treat `5.0` as a floor**. Every point above `5.0` must be **earned** with visible, shipped commercial-grade evidence; deduct below `5.0` whenever core foundations are missing or broken:
 - **`1.0`:** Completely missing or non-functional (absent feature, crash, or totally unusable).
 - **`2.0–3.9`:** Stubbed or severely broken (barebones tech proof, major blockers, unplayable core flows).
 - **`4.0–4.9`:** Rough prototype with missing foundations (placeholder/fallback art, missing title/settings/results screens, broken secondary viewports, thin feedback).
@@ -85,27 +107,28 @@ Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 
 - **`5.1–5.9`:** Strong prototype showing clear craft in parts, still missing shipped assets, shell screens, or multi-viewport readiness.
 - **`6.0–6.9`:** Feature-complete early indie with real shipped art and full basic shell, but rough edges or clear launch risks.
 - **`7.0–7.9`:** Solid commercial indie with real craft, held back from top-tier leaders by specific, fixable gaps.
-- **`8.0–8.9`:** Top-tier commercial quality genuinely competitive with named genre leaders; ready to charge money with pride.
+- **`8.0–8.9`:** Top-tier commercial quality genuinely competitive with named genre leaders; supported by repeatable evidence.
 - **`9.0–9.9`:** Award-caliber standout rivaling the best games in its genre.
 - **`10.0`:** Absolute AAA, top-of-the-genre, award-winning, genre-defining benchmark.
 - **Anchor self-check:** Before finalizing scores, compare each dimension directly against your own `~4.5` prototype anchor and the `1–10` ladder above. If a dimension still exhibits defining prototype defects (fallback/missing assets, missing front-end or end screens, broken secondary viewports, or severe friction), it must score below `5.0` — do not float it into the `5s` or `6s` just because the build boots cleanly.
-- **Anti-nitpick, platform-scope & owner-verified rules:** Never invent findings just to fill a template — if a dimension genuinely matches commercial leaders with no observed defects, write `None observed` in the gap column and award `8.5+`. Never dock scores for viewports outside the game's declared platform scope (e.g., mobile phone layout on a desktop-only game). Any human-only check signed off in `OWNER_VERIFIED.md` or the prompt counts as verified and must never dock a score. If no true launch blockers exist, write `None — launch-ready` under Tier 0.
+- **Evidence discipline.** Write `None observed` when appropriate. Absence of defects earns no automatic points. Respect platform exclusions and owner sign-offs without awarding or deducting points for untested areas.
 
-1. **Originality & Design Identity** — Hook clarity, mechanical distinctiveness, and differentiation from genre peers.
-2. **Core Gameplay, Balance & Pacing** — Feel of the core loop, cognitive load, difficulty curve, and first-90-seconds impression.
-3. **Visual Polish — Game World** — Cohesion, readability, materials/art direction, animation, and specific visual blemishes seen in captures.
-4. **Visual Polish — UI, HUD & Typography** — Menu-vs-gameplay consistency, layout collisions across viewports, text legibility, and cheap tells.
-5. **Special FX, Tactile Feel & Audio** — Feedback on key verbs, visual payoff, and audio presence (mark human-ear mix quality as unverified unless signed off in `OWNER_VERIFIED.md` or the prompt).
-6. **Replayability & Retention** — Session arc, progression cadence, variety, and "one more run" pull.
-7. **Ease of Use & Onboarding** — How cleanly a cold player grasps the controls and rules without stalling.
-8. **Loading & Platform Readiness** — Measured cold-load weight, request count, asset bottlenecks, and target-device fit.
-9. **Market Value, Pricing & Platform Placement** — Realistic price band, best launch channels, competitive positioning, and funnel fit.
+1. **Fun & Meaningful Gameplay** — How player input creates worthwhile decisions, mastery, discovery, expression or emotional payoff. Lead with the contrast between attempts.
+2. **Balance & Pacing** — Pressure, downtime, challenge curve, fairness, recovery and rhythm.
+3. **Originality & Design Identity** — Hook clarity, mechanical distinctiveness and differentiation from peers.
+4. **Visual Polish — Game World** — Cohesion, readability, materials, animation and art direction.
+5. **Visual Polish — UI, HUD & Typography** — Menu-vs-gameplay consistency, layout collisions across viewports, text legibility, and cheap tells.
+6. **Special FX, Tactile Feel & Audio** — Feedback on key verbs, visual payoff, and audible feedback. Identify what was heard directly and separate owner sign-off.
+7. **Replayability & Retention** — Session arc, progression cadence, variety, and "one more run" pull.
+8. **Ease of Use & Onboarding** — How cleanly a cold player grasps the controls and rules without stalling.
+9. **Loading & Platform Readiness** — Measured cold-load weight, request count, asset bottlenecks, and target-device fit.
+10. **Market Value, Pricing & Platform Placement** — Realistic price band, best launch channels, competitive positioning, and funnel fit.
 
 ## 5. Editorial standard for every review mode
 
 Write for someone deciding whether to buy the game and the team deciding what to improve. Give the reader a coherent account of playing it. Apply this standard to the first draft, including work delegated to Astra or another reviewer. Pass these instructions to each critic. In a swarm, synthesize one voice across the report.
 
-- **Open with a buying decision.** After the build header, give a short, candid verdict grounded in a memorable moment of play. Explain what earned another session or made you want to quit, and which change would most affect that judgment. In a focused review, limit the verdict to the experience tested.
+- **Open with the gameplay finding.** Describe the most consequential player action or the absence of one, its payoff and the strongest evidence against your conclusion. For focused reviews lead with the tested experience. State coverage limits up front. Give a buying judgment only when eligible. Never invent first-person enthusiasm or purchase intent.
 - **Tell the reader what happened and why it mattered.** Open each scored dimension with a substantive assessment. Follow a decision, expectation or obstacle through its consequence. Explain how it affected play, what earned the score and where a genre leader sets a higher bar. Connect related observations in natural paragraphs. Use short bold leads for distinct findings and tables for comparisons. Avoid a repeated series of tiny labels, isolated sentences or a play-by-play inventory of captures.
 - **Keep proof close without interrupting the argument.** Make the player, game or mechanic the subject of the sentence. Keep decisive numbers in the prose. Put exact screenshot filenames in a compact *Evidence* line immediately after the relevant passage or action, separate from the image markup so references survive archiving. **Make every screenshot reference clickable** wherever a capture is cited (in *Evidence* lines, defect notes, or action items) — never leave bare filenames in backticks or shorthand numbers like `(10, 42)`: in Antigravity artifacts, link to the staged file with `[filename.png](file:///absolute/path/to/evidence/filename.png)` (using forward slashes on Windows and `%20` for any spaces); in standalone local reports (Claude Code / Codex), link with `[filename.png](evidence/filename.png)`. Verify every linked file exists in `evidence/`. Group related screenshots after the explanation with descriptive captions that tell readers what to look for. Keep multiple relevant views and before/after sequences when available. Never split a finding from its consequence with a wall of screenshots.
 - **Preserve depth.** In full reviews, explore secondary modes, later challenges, menus, progression and results before scoring. State what you could not reach. Measure first paint, time to a usable action, frame pacing and network weight where possible. Explain the felt effect in plain language and keep detailed samples, conditions, request records and asset tables in a technical appendix. Label proxies, distinguish hardware from software rendering and separate observation from inference. Never cut evidence, coverage or uncertainty for brevity.
@@ -121,26 +144,26 @@ Illustrative only. Use the current playthrough's evidence and never consult prio
 
 ### Final editorial check
 
-Read the text-only draft with the images and evidence lines hidden. Can a reader follow the key moments, understand each score and explain the proposed fixes? Rewrite passages that depend on filenames, repeat the scorecard or read like test notes. Then verify every reference against the staged captures and request logs. Confirm the archive retains the same findings, numbers, qualifications, evidence references and actions as the illustrated report. Editing must never change a score or invent player experience.
+Read the text-only draft with the images and evidence lines hidden. Can a reader follow the key moments, understand each score and explain the proposed fixes? Rewrite passages that depend on filenames, repeat the scorecard or read like test notes. Reject any number lacking the required play evidence, recalculate eligibility and remove unsupported recommendations. Then verify every reference against the staged captures and request logs. Confirm the archive retains the same findings, numbers, qualifications, evidence references and actions as the illustrated report. Preserve verified scores and never invent player experience.
 
 ## 6. Report / Artifact Format
 
 Write the full report as a markdown document (`<game-slug>_critique.md`) — in Antigravity, save it as a user-facing sidebar artifact in the conversation's artifact directory; in Claude Code or Codex, save it (and its `evidence/` screenshots) in a clean non-tracked report folder (or wherever the user specifies) so the repo stays clean — with the following structure:
 
-1. **Title & Build Header:** Build commit/branch, sync status against the remote (e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Review Mode** (`Single Agent`, `Focused Deep Dive (<area>)`, or `Specialist Swarm`), **Skill Version** (always print `Skill: blind-game-critique v2.12` matching this file's `metadata.version` field so test runs are traceable), automated check summary, and live browser console error count.
+1. **Title & Build Header:** Build commit/branch, sync status against the remote (e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Review Mode** (`Single Agent`, `Focused Deep Dive (<area>)`, or `Specialist Swarm`), **Skill Version** (always print `Skill: blind-game-critique v3.0` matching this file's `metadata.version` field so test runs are traceable), automated check summary, and live browser console error count.
 2. **Executive Verdict and Scorecard:** Follow the opening verdict with the named benchmarks and a 5-column 10-point scorecard table across all criteria plus an overall readiness bottom row:
    - Exact columns: `| Dimension | Score | Verdict | Biggest Strength | Biggest Gap to AAA |`
-   - Always format `Score` to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole numbers) for every dimension and the overall row.
+   - Only format eligible numeric scores to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole numbers) and use Section 4 status labels elsewhere, including the overall row.
    - Keep `Verdict` short and punchy (2–5 words, e.g., `Flagship differentiator`, `Strong, close`, `Biggest launch risk`).
    - Make `Biggest Strength` specific and concrete (what genuinely hits commercial quality today).
    - Make `Biggest Gap to AAA` pinpoint the single highest-leverage blocker holding that dimension back from an AAA score.
-   - Include a bold final row for `Overall AAA Readiness` summarizing the composite score, overall verdict, top standout strength, and top priority gaps.
+   - Include a bold final row for `Overall AAA Readiness` following Section 4. Place the play record immediately below the table.
 3. **Verification Boundary (`> [!IMPORTANT]`):** Explicitly separate (a) **Observed Live** (viewports, cold-load capture, test runs), (b) **Owner-Verified** (any human-only checks signed off in `OWNER_VERIFIED.md` or the user's prompt, with date/commit — do not flag these as unverified gaps or launch blockers unless a concrete defect is observed live or the user asks for a re-check), and (c) **Unverified** (remaining human-only checks not yet signed off, such as audio mix by human ear, physical touch/controller feel, real mobile device memory, or outside human playtesting).
 4. **Locked Owner Decisions (if any):** Record non-negotiable choices specified in the user's request or in `OWNER_VERIFIED.md`, and do not recommend reversing them.
-5. **Deep-Dive Sections:** Give each reviewed dimension a heading with its score to one decimal place. Follow the opening assessment with **What hits commercial quality** and **What holds it back from 9.0+**. Embed key captures inline (`![Caption](/absolute/path/to/evidence/file.png)`) and make every cited capture filename a clickable link to its staged file in `evidence/` (`[file.png](file:///absolute/path/to/evidence/file.png)` in Antigravity, `[file.png](evidence/file.png)` in local reports — never unlinked backticks or numeric shorthand) using the editorial standard above. Honor the focused-pass and no-defect rules.
+5. **Deep-Dive Sections:** Give each reviewed dimension a heading with its score or evidence status. Follow the opening assessment with **What hits commercial quality** and **What holds it back from 9.0+**. Embed key captures inline (`![Caption](/absolute/path/to/evidence/file.png)`) and make every cited capture filename a clickable link to its staged file in `evidence/` (`[file.png](file:///absolute/path/to/evidence/file.png)` in Antigravity, `[file.png](evidence/file.png)` in local reports — never unlinked backticks or numeric shorthand) using the editorial standard above. Honor the focused-pass and no-defect rules.
 6. **Prioritized Action Plan:** Use **one continuous sequential numbering across all tiers** (`1, 2, 3, …` — never restart at `1` on a new tier) so every item has a unique number (e.g., "item 9" instead of "Tier 2, item 3"):
-   - **Tier 0 — Must-Fix Before Launch** (blocking visual defects, onboarding collisions, critical load/funnel issues; write `None — launch-ready` if no true blockers exist)
-   - **Tier 1 — High-Impact Polish** (raises perceived quality a full grade)
+   - **Tier 0 — Must-Fix Before Launch** (prioritize demonstrated failures of agency, engagement or payoff alongside access blockers. If none surfaced write `None observed in tested scope`)
+   - **Tier 1 — High-Impact Improvements** (prioritize stronger gameplay over cosmetic refinements)
    - **Tier 2 — Post-Launch / V1.1 Multipliers** (retention hooks, expansion levers, marketing kits)
 7. **Technical Appendix:** Include the measurement details and limitations from Section 5.
    - **Cold-Load Asset Table:** Measured top assets from the request log, with transfer size, when each was fetched, whether it is already loaded on demand, and concrete optimization targets only for assets that are not.
