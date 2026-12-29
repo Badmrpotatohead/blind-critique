@@ -1,10 +1,10 @@
 # blind-critique
 
-Agent skills for **Antigravity**, **Claude Code**, and **Codex** that conduct strict, blind, live-experience-only critiques of shipped games, interactive apps, and websites on their latest production build or deployed URL.
+Agent skills for **Antigravity**, **Claude Code**, and **Codex** that conduct blind play and usability critiques of shipped games, interactive apps, and websites on their latest production build or deployed URL.
 
 ## Included Skills
 
-- **`blind-game-critique`** (`skills/blind-game-critique/SKILL.md`) — Player-experience-only critique of any game against commercial indie and AAA genre leaders.
+- **`blind-game-critique`** (`skills/blind-game-critique/SKILL.md`) — Blind game review against commercial peers. Full reviews lock play scores first, then verify completion against the exact shipped implementation. Both verdicts remain visible.
 - **`blind-app-critique`** (`skills/blind-app-critique/SKILL.md`) — User-experience-only critique of any interactive non-game app (web app, SaaS, mobile/PWA, or desktop) against commercial category leaders.
 - **`blind-website-critique`** (`skills/blind-website-critique/SKILL.md`) — Visitor-experience-only critique of any standalone website (marketing site, landing page, company/studio site, portfolio, storefront, or content site) against top brand, conversion, SEO, and GEO (AI discoverability) leaders.
 
@@ -14,9 +14,9 @@ When an AI reviews a product by reading the repository, it picks up code-reading
 
 All three skills prevent that by enforcing:
 
-- **Strict blindness to internal history** — no PRDs, design docs, specs, audits, commit logs, developer comments, hidden flags, or raw internal constants.
+- **Strict blindness to internal history** — no PRDs, design docs, specs, audits, commit logs, developer rationale or project status. Game reviewers inspect production conditions only after locking play findings, solely to establish what shipped.
 - **Live headless capture** — automatically syncs to the latest remote default branch (using a clean temporary worktree whenever your local checkout is on a feature branch, dirty, or diverged so your local work is never touched), builds and serves the production bundle (or opens the live deployed URL), drives it with headless Chromium across desktop, compact laptop, and mobile portrait viewports, and measures real cold-load bytes, request counts, and live console/network errors.
-- **Commercial benchmarking** — compares tested dimensions against named commercial leaders. Game reviews compare a first run, the simplest successful route and deliberate play before recommending redesign or refinement. Critics judge fun independently from direct play and explain whether ordinary play sustains the appeal of its best moments. Fun caps overall readiness. Missing required play evidence leaves the affected scores unscored.
+- **Commercial benchmarking** — compares tested dimensions against named commercial leaders. Game reviews compare a first run, a simple approach and deliberate play before recommending redesign or refinement. Critics judge fun independently from direct play and explain whether ordinary play sustains the appeal of its best moments. Commercial readiness requires verified completion and uses 50% Fun, 40% Craft and 10% market value when all apply. Missing required play evidence leaves the affected scores unscored.
 - **Flexible review modes** — supports a fast **Single Agent** pass, a **Focused Deep Dive** into 1–2 specific areas, or a **Specialist Swarm** (four independent specialists and a judge sharing one blind play record) when you want deeper transition-level coverage.
 - **Visual report output** — delivers a structured markdown report (sidebar artifact in Antigravity, untracked markdown report in Claude Code / Codex) with embedded screenshots, a verified-vs-unverified boundary, a cold-load asset table, and a three-tier finish-line action plan.
 
