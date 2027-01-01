@@ -1,7 +1,7 @@
 ---
 name: blind-game-critique
 metadata:
-  version: "2.12"
+  version: "2.13"
 description: >-
   Conduct a blind, player-experience-only critique of a game on its latest live
   production build and deliver a visual sidebar artifact with embedded headless
@@ -22,6 +22,7 @@ Evaluate a game strictly from what a real player sees, clicks, and experiences i
 4. **Never critique raw internal constants.** Do not judge speed multipliers, damage coefficients, or internal formulas from source code; evaluate pacing, feel, and balance only by how the game plays on screen.
 5. **Limit source inspection to operational steps.** Only read `package.json` or build configs to discover how to pull, build, test, and serve the production bundle locally, or inspect runtime wiring after observing a concrete bug live.
 6. **Honor `OWNER_VERIFIED.md` (sole owner sign-off ledger).** If an `OWNER_VERIFIED.md` file exists in the target repository root, you may read it strictly to record human-only checks the owner has already verified (such as audio mix by human ear, physical touch/controller feel, real-device memory/playtesting, or locked owner decisions) with their sign-off date or commit. Do not read any other internal docs.
+7. **Owner benchmarks are the one comparison you may read.** If `~/.blind-critique/owner-benchmarks.md` exists, read it before scoring (Section 4). It is private: never commit it, publish it, or repeat its scores or quotes in an archived critique. If the game under review has its own benchmark entry, ignore that entry and say so. Its line under `Owner sign-offs` still applies: it is a human record, equal to `OWNER_VERIFIED.md`. Check that the sign-off matches the version you are reviewing.
 
 ## 2. Review Mode Selection (Single Agent, Focused Deep Dive, or Specialist Swarm)
 
@@ -30,7 +31,7 @@ Before syncing or building, determine the **Review Mode**:
 - If the user already named a mode in their prompt (e.g., "single agent", "quick pass", "focus only on onboarding", "swarm", "specialist team"), use that mode directly without asking.
 - If running unattended, scheduled, or non-interactively, default directly to **Single Agent** without blocking.
 - Otherwise, in an interactive chat where no mode was specified, ask briefly which mode the user wants before starting:
-  1. **Single Agent (Default)** — One critic walks the full game and produces the complete 9-dimension scorecard and action plan (fastest for routine checks).
+  1. **Single Agent (Default)** — One critic walks the full game and produces the complete 10-dimension scorecard and action plan (fastest for routine checks).
   2. **Focused Deep Dive** — One critic drills step-by-step into 1–2 user-chosen areas (e.g., onboarding, HUD/responsive restraint, core pacing, or audio/feel) to catch sequential transition bugs that broad passes miss. Score only the inspected dimension(s) and mark uninspected dimensions `Out of scope (focused pass)`.
   3. **Specialist Swarm (4 Specialists + Coordinator)** — Best for major milestones, launches, or post-overhaul audits. The coordinator performs git sync, builds the production bundle **once**, captures live screenshots and cold-load metrics via a **single** browser stream (offloaded to an own Orbit `browser.test@1` compute node when available, or strictly 1 sequential local headless browser at a time — **never** launch multiple concurrent headless browsers on the user's primary machine), and then dispatches **4 parallel blind specialist analysts** over the staged captures and telemetry (all bound by Section 1 Strict Blindness Rules; never rebuild per agent and never run parallel local WebGL browsers):
      - **Pod 1 — Onboarding & First-Run Flow:** Title screen, every tutorial beat (desktop and mobile, with and without audio cues), first-90-seconds clarity, and handoff into real gameplay.
@@ -91,6 +92,39 @@ Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 
 - **Anchor self-check:** Before finalizing scores, compare each dimension directly against your own `~4.5` prototype anchor and the `1–10` ladder above. If a dimension still exhibits defining prototype defects (fallback/missing assets, missing front-end or end screens, broken secondary viewports, or severe friction), it must score below `5.0` — do not float it into the `5s` or `6s` just because the build boots cleanly.
 - **Anti-nitpick, platform-scope & owner-verified rules:** Never invent findings just to fill a template — if a dimension genuinely matches commercial leaders with no observed defects, write `None observed` in the gap column and award `8.5+`. Never dock scores for viewports outside the game's declared platform scope (e.g., mobile phone layout on a desktop-only game). Any human-only check signed off in `OWNER_VERIFIED.md` or the prompt counts as verified and must never dock a score. If no true launch blockers exist, write `None — launch-ready` under Tier 0.
 
+### Proof before polish
+
+A beautiful, well-built game can still be dull. Settle what the game has **proven** before scoring how well it is made.
+
+**Step 1: describe the ordinary minute.** Pick a typical stretch after the rules are understood, not the best moment. In plain verbs with no theme words, say what the player does, decides and waits for. If it reduces to going to a prompt and pressing it, say so and score it that way. Premise, writing, art, lists of modes and a smooth tutorial are not gameplay evidence.
+
+**Step 2: compare with real games.** Use the owner benchmarks if the file exists, otherwise the named commercial tiers. For **core gameplay, retention, completeness and UI**, state whether this game is better than, level with or worse than each benchmark, and name the moment in this playthrough that shows it. Compare how strongly each game does its job, not its genre. A dimension may reach a benchmark's score only when the evidence is level with it, and pass it only when the evidence is better. A mode, unlock or later level you saw listed but did not play is a promise: it cannot win a comparison. The exception is anything covered by a human record (Step 4): treat what that person confirmed as observed, and do not mark Core Gameplay, Replayability or Completeness down for parts they played and you could not reach. Defects you saw yourself still count.
+
+**Step 3: run the beginning-to-end check.** Every full review answers one question: can a player start this game and play it through to an ending, even if the game is unfinished? For an endless or repeatable game, the equivalent is one full cycle: start, play, result, reward or progress, and a next round that carries it over.
+1. Try it. Aim a whole run at reaching the end, on the easiest setting, before spending time on side modes. A loss counts as a result screen, not as the ending.
+2. If a full run is too long for the session, finish and lock your scores first. Then trace the path in the production build: each stage leads to the next, the last one triggers an ending, and nothing on the way is missing or switched off. The project's own end-to-end test or a later save may be used to watch those stages. This is the one exception to the source limits in Section 1, and it may change only Completeness and the proof level.
+3. Report `Beginning to end: Yes`, `No` or `Not confirmed`, how you know, and the exact point where the path stops. An owner sign-off in `OWNER_VERIFIED.md`, the owner sign-offs or the prompt counts as Yes unless you saw it break.
+
+**No, or Not confirmed, caps the overall at 6.0 however good everything else is.**
+
+**Step 4: set the proof level.** It is the ceiling for Core Gameplay, Replayability and the overall score.
+
+| Proof level | Requires | Ceiling |
+|---|---|---:|
+| **0. No beginning-to-end run** | The check in Step 3 came back No or Not confirmed | 6.0 |
+| **R. Played and rejected** | A recorded human verdict that the core is not fun | 5.0 |
+| **1. Playable, pull unproven** | The check came back Yes, but there is no record of a person wanting to keep playing | 6.5 |
+| **2. Pull proven, needs polish** | A human record that the core is fun and worth sharing | 7.9 |
+| **3. Finished and proven** | Level 2, plus a human record of a finished game that holds people for hours | none |
+
+- **Who can prove what.** You can settle the beginning-to-end check yourself. Pull can be proven only by people: an owner verdict in `OWNER_VERIFIED.md`, the owner sign-offs or the prompt, recorded outside playtests, or public player reviews and retention data. Your own enjoyment, bot runs, passing tests and earlier AI critiques never prove it.
+- **A ceiling is not a target.** Score from the evidence first, then apply the ceiling. Show both numbers when they differ, for example `6.5 / 10 (7.4 before the proof limit)`, and say what would lift it.
+- **Ask for the missing proof.** At level 1, the first action item is a ten-minute play by the owner, with one question to answer: did they want to keep going?
+
+**Step 5: work out the overall.** Average Core Gameplay, Replayability and Completeness (after ceilings) and count it 60%. Average the other seven dimensions and count it 40%. Apply the proof ceiling to the result, round once to one decimal, and show the sum.
+
+### Dimensions
+
 1. **Originality & Design Identity** — Hook clarity, mechanical distinctiveness, and differentiation from genre peers.
 2. **Core Gameplay, Balance & Pacing** — Feel of the core loop, cognitive load, difficulty curve, and first-90-seconds impression.
 3. **Visual Polish — Game World** — Cohesion, readability, materials/art direction, animation, and specific visual blemishes seen in captures.
@@ -100,6 +134,7 @@ Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 
 7. **Ease of Use & Onboarding** — How cleanly a cold player grasps the controls and rules without stalling.
 8. **Loading & Platform Readiness** — Measured cold-load weight, request count, asset bottlenecks, and target-device fit.
 9. **Market Value, Pricing & Platform Placement** — Realistic price band, best launch channels, competitive positioning, and funnel fit.
+10. **Completeness** — Whether the game runs from first launch through its full arc to an ending, or through a full repeatable cycle with progress that carries over. Judge missing stages, dead ends, unfinished modes and placeholder content. Use the beginning-to-end check, and state what you reached and what you did not.
 
 ## 5. Editorial standard for every review mode
 
@@ -127,14 +162,15 @@ Read the text-only draft with the images and evidence lines hidden. Can a reader
 
 Write the full report as a markdown document (`<game-slug>_critique.md`) — in Antigravity, save it as a user-facing sidebar artifact in the conversation's artifact directory; in Claude Code or Codex, save it (and its `evidence/` screenshots) in a clean non-tracked report folder (or wherever the user specifies) so the repo stays clean — with the following structure:
 
-1. **Title & Build Header:** Build commit/branch, sync status against the remote (e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Review Mode** (`Single Agent`, `Focused Deep Dive (<area>)`, or `Specialist Swarm`), **Skill Version** (always print `Skill: blind-game-critique v2.12` matching this file's `metadata.version` field so test runs are traceable), automated check summary, and live browser console error count.
+1. **Title & Build Header:** Build commit/branch, sync status against the remote (e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Review Mode** (`Single Agent`, `Focused Deep Dive (<area>)`, or `Specialist Swarm`), **Skill Version** (always print `Skill: blind-game-critique v2.13` matching this file's `metadata.version` field so test runs are traceable), automated check summary, and live browser console error count.
 2. **Executive Verdict and Scorecard:** Follow the opening verdict with the named benchmarks and a 5-column 10-point scorecard table across all criteria plus an overall readiness bottom row:
    - Exact columns: `| Dimension | Score | Verdict | Biggest Strength | Biggest Gap to AAA |`
    - Always format `Score` to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole numbers) for every dimension and the overall row.
    - Keep `Verdict` short and punchy (2–5 words, e.g., `Flagship differentiator`, `Strong, close`, `Biggest launch risk`).
    - Make `Biggest Strength` specific and concrete (what genuinely hits commercial quality today).
    - Make `Biggest Gap to AAA` pinpoint the single highest-leverage blocker holding that dimension back from an AAA score.
-   - Include a bold final row for `Overall AAA Readiness` summarizing the composite score, overall verdict, top standout strength, and top priority gaps.
+   - Directly above the table, print `Beginning to end: <Yes, No or Not confirmed> · <how you know>` and `Proof level: <0, R, 1, 2 or 3> · <what proves it> · <what would lift it>`, then the benchmark comparison from Section 4 as a small table.
+   - Include a bold final row for `Overall AAA Readiness` (calculated as Section 4, Step 5) summarizing the composite score, overall verdict, top standout strength, and top priority gaps.
 3. **Verification Boundary (`> [!IMPORTANT]`):** Explicitly separate (a) **Observed Live** (viewports, cold-load capture, test runs), (b) **Owner-Verified** (any human-only checks signed off in `OWNER_VERIFIED.md` or the user's prompt, with date/commit — do not flag these as unverified gaps or launch blockers unless a concrete defect is observed live or the user asks for a re-check), and (c) **Unverified** (remaining human-only checks not yet signed off, such as audio mix by human ear, physical touch/controller feel, real mobile device memory, or outside human playtesting).
 4. **Locked Owner Decisions (if any):** Record non-negotiable choices specified in the user's request or in `OWNER_VERIFIED.md`, and do not recommend reversing them.
 5. **Deep-Dive Sections:** Give each reviewed dimension a heading with its score to one decimal place. Follow the opening assessment with **What hits commercial quality** and **What holds it back from 9.0+**. Embed key captures inline (`![Caption](/absolute/path/to/evidence/file.png)`) and make every cited capture filename a clickable link to its staged file in `evidence/` (`[file.png](file:///absolute/path/to/evidence/file.png)` in Antigravity, `[file.png](evidence/file.png)` in local reports — never unlinked backticks or numeric shorthand) using the editorial standard above. Honor the focused-pass and no-defect rules.
