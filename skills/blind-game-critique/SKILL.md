@@ -1,7 +1,7 @@
 ---
 name: blind-game-critique
 metadata:
-  version: "2.13"
+  version: "2.14"
 description: >-
   Conduct a blind, player-experience-only critique of a game on its latest live
   production build and deliver a visual sidebar artifact with embedded headless
@@ -22,7 +22,7 @@ Evaluate a game strictly from what a real player sees, clicks, and experiences i
 4. **Never critique raw internal constants.** Do not judge speed multipliers, damage coefficients, or internal formulas from source code; evaluate pacing, feel, and balance only by how the game plays on screen.
 5. **Limit source inspection to operational steps.** Only read `package.json` or build configs to discover how to pull, build, test, and serve the production bundle locally, or inspect runtime wiring after observing a concrete bug live.
 6. **Honor `OWNER_VERIFIED.md` (sole owner sign-off ledger).** If an `OWNER_VERIFIED.md` file exists in the target repository root, you may read it strictly to record human-only checks the owner has already verified (such as audio mix by human ear, physical touch/controller feel, real-device memory/playtesting, or locked owner decisions) with their sign-off date or commit. Do not read any other internal docs.
-7. **Owner benchmarks are the one comparison you may read.** If `~/.blind-critique/owner-benchmarks.md` exists, read it before scoring (Section 4). It is private: never commit it, publish it, or repeat its scores or quotes in an archived critique. If the game under review has its own benchmark entry, ignore that entry and say so. Its line under `Owner sign-offs` still applies: it is a human record, equal to `OWNER_VERIFIED.md`. Check that the sign-off matches the version you are reviewing.
+7. **Owner benchmarks are the one comparison you may read.** If `~/.blind-critique/owner-benchmarks.md` exists, read it before scoring (Section 4). It is private: never commit it, publish it, or repeat its scores or quotes in an archived critique. If the game under review has its own entry, skip it and say so: you judge every game yourself from what you play. The owner's opinion of the game under review is never an input to its score, and you never ask for it.
 
 ## 2. Review Mode Selection (Single Agent, Focused Deep Dive, or Specialist Swarm)
 
@@ -92,36 +92,56 @@ Score each dimension out of 10 to **one decimal place** (e.g., `4.3 / 10`, `8.4 
 - **Anchor self-check:** Before finalizing scores, compare each dimension directly against your own `~4.5` prototype anchor and the `1–10` ladder above. If a dimension still exhibits defining prototype defects (fallback/missing assets, missing front-end or end screens, broken secondary viewports, or severe friction), it must score below `5.0` — do not float it into the `5s` or `6s` just because the build boots cleanly.
 - **Anti-nitpick, platform-scope & owner-verified rules:** Never invent findings just to fill a template — if a dimension genuinely matches commercial leaders with no observed defects, write `None observed` in the gap column and award `8.5+`. Never dock scores for viewports outside the game's declared platform scope (e.g., mobile phone layout on a desktop-only game). Any human-only check signed off in `OWNER_VERIFIED.md` or the prompt counts as verified and must never dock a score. If no true launch blockers exist, write `None — launch-ready` under Tier 0.
 
-### Proof before polish
+### Pull before polish
 
-A beautiful, well-built game can still be dull. Settle what the game has **proven** before scoring how well it is made.
+A beautiful, well-built game can still be dull. Settle whether it is worth playing, and whether it is all there, before scoring how well it is made. Both answers are yours to reach. Never wait for a person to supply them.
 
 **Step 1: describe the ordinary minute.** Pick a typical stretch after the rules are understood, not the best moment. In plain verbs with no theme words, say what the player does, decides and waits for. If it reduces to going to a prompt and pressing it, say so and score it that way. Premise, writing, art, lists of modes and a smooth tutorial are not gameplay evidence.
 
-**Step 2: compare with real games.** Use the owner benchmarks if the file exists, otherwise the named commercial tiers. For **core gameplay, retention, completeness and UI**, state whether this game is better than, level with or worse than each benchmark, and name the moment in this playthrough that shows it. Compare how strongly each game does its job, not its genre. A dimension may reach a benchmark's score only when the evidence is level with it, and pass it only when the evidence is better. A mode, unlock or later level you saw listed but did not play is a promise: it cannot win a comparison. The exception is anything covered by a human record (Step 4): treat what that person confirmed as observed, and do not mark Core Gameplay, Replayability or Completeness down for parts they played and you could not reach. Defects you saw yourself still count.
+**Step 2: compare with real games.** Use the owner benchmarks if the file exists, otherwise the named commercial tiers. For **core gameplay, retention, completeness and UI**, state whether this game is better than, level with or worse than each benchmark, and name the moment in this playthrough that shows it. Compare how strongly each game does its job, not its genre. A dimension may reach a benchmark's score only when the evidence is level with it, and pass it only when the evidence is better. A mode, unlock or later level you saw listed but did not play is a promise: it cannot win a comparison. Later content you reached by any route in Step 3 counts as seen. **When the evidence is level with a benchmark, give that benchmark's score.** Do not shave it for caution, or because you wish you had played longer. When it is worse, say what is missing and score the size of that gap.
 
-**Step 3: run the beginning-to-end check.** Every full review answers one question: can a player start this game and play it through to an ending, even if the game is unfinished? For an endless or repeatable game, the equivalent is one full cycle: start, play, result, reward or progress, and a next round that carries it over.
-1. Try it. Aim a whole run at reaching the end, on the easiest setting, before spending time on side modes. A loss counts as a result screen, not as the ending.
-2. If a full run is too long for the session, finish and lock your scores first. Then trace the path in the production build: each stage leads to the next, the last one triggers an ending, and nothing on the way is missing or switched off. The project's own end-to-end test or a later save may be used to watch those stages. This is the one exception to the source limits in Section 1, and it may change only Completeness and the proof level.
-3. Report `Beginning to end: Yes`, `No` or `Not confirmed`, how you know, and the exact point where the path stops. An owner sign-off in `OWNER_VERIFIED.md`, the owner sign-offs or the prompt counts as Yes unless you saw it break.
+**Step 3: run the beginning-to-end check.** Every full review answers one question: can a player start this game and play it through to an ending, even if the game is unfinished? For an endless or repeatable game, the equivalent is one full cycle: start, play, result, reward or progress, and a next round that carries it over. That progress must survive closing and reopening the game. A test room you can replay, with nothing saved, is a No.
+**Settle this yourself. Never ask the owner, and never leave it for them to confirm.**
+1. Play it. Aim a whole run at reaching the end, on the easiest setting, before spending time on side modes. A loss counts as a result screen, not as the ending.
+2. If you did not reach the end, for any reason (length, difficulty, clumsy automated input), finish and lock your scores, then keep going until you have an answer:
+   - Read the production source to list every stage from first launch to the ending, and what moves the player from each one to the next.
+   - Watch as much of that path as you can in the running build. The project's own end-to-end test, a later save, a debug jump or faster time are all allowed here. Use them on a local copy, never on live data.
+   - For any link you could not watch, name the code that carries it and confirm it is reachable, switched on and has its content.
+   - This is the one exception to the source limits in Section 1. It may change only Completeness, the Range answer and the ceilings.
+3. Answer from what you found:
+   - **Yes:** every link from start to ending was watched or traced, and the ending itself appears. Your own failure to win is not a No.
+   - **No:** a link is missing, broken, switched off or empty. Name the exact point where it stops.
+   - **Not confirmed:** only when the build will not run and its source is unavailable, or you have a live URL with no source and could not finish. Say which.
+4. Report the answer, whether the end was `played` or `traced`, and the chain of stages in one line. Check the build in front of you every time: an earlier record that says otherwise may be out of date, so your finding on this build wins.
 
 **No, or Not confirmed, caps the overall at 6.0 however good everything else is.**
 
-**Step 4: set the proof level.** It is the ceiling for Core Gameplay, Replayability and the overall score.
+**Step 4: run the pull test.** Answer four questions from moments in play, rating each `strong`, `partial` or `absent` and naming the moment. Praise, premise, art and feature lists are not answers.
 
-| Proof level | Requires | Ceiling |
+| Question | Strong | Absent |
+|---|---|---|
+| **Choice:** does the ordinary minute ask for a real decision? | The right move keeps changing, and you saw a worse choice lead to a worse result | One obvious action, repeated: walk to the prompt, hold, wait. Or the lazy round below did about as well as careful play |
+| **Depth:** does later play ask for something the opening did not? | New rules, threats or tools change how you play | The same minute with bigger numbers or new scenery |
+| **Return:** after a result, is there a specific reason to go again? | You know what you would do differently or chase next, and the game carries progress toward it | The result screen ends the interest |
+| **Range:** is there enough different play to fill hours? | Several stages, builds or modes that play differently, working now | One scenario, or extra modes that are the same task renamed |
+
+**Play one lazy round to test Choice.** Options on screen are not decisions unless they change what happens. After a careful round, play a comparable one past the tutorial by the dumbest rule that fits: go to the nearest prompt and press it, take the first option, ignore side threats. Compare the results. If lazy play earns the same top rating or the same progress, Choice is `absent`, however busy the screen looked. If it is punished only a little, Choice is `partial`. Two different approaches that both earned the top result count as the same warning. In a puzzle game, try the first idea without thinking: if it usually works, there was no puzzle. Report both results side by side.
+
+The answers set a ceiling for Core Gameplay, Replayability and the overall score:
+
+| Pull level | What you found | Ceiling |
 |---|---|---:|
-| **0. No beginning-to-end run** | The check in Step 3 came back No or Not confirmed | 6.0 |
-| **R. Played and rejected** | A recorded human verdict that the core is not fun | 5.0 |
-| **1. Playable, pull unproven** | The check came back Yes, but there is no record of a person wanting to keep playing | 6.5 |
-| **2. Pull proven, needs polish** | A human record that the core is fun and worth sharing | 7.9 |
-| **3. Finished and proven** | Level 2, plus a human record of a finished game that holds people for hours | none |
+| **Chore** | Choice is absent | 5.0 |
+| **Prototype** | Choice is there, but another answer is absent, or two or more are partial | 6.5 |
+| **Strong, unfinished** | Nothing absent and at most one partial, but major parts are still rough or unfinished | 7.9 |
+| **Finished** | Nothing absent, at most one partial, and the game is complete and consistent throughout | none |
 
-- **Who can prove what.** You can settle the beginning-to-end check yourself. Pull can be proven only by people: an owner verdict in `OWNER_VERIFIED.md`, the owner sign-offs or the prompt, recorded outside playtests, or public player reviews and retention data. Your own enjoyment, bot runs, passing tests and earlier AI critiques never prove it.
-- **A ceiling is not a target.** Score from the evidence first, then apply the ceiling. Show both numbers when they differ, for example `6.5 / 10 (7.4 before the proof limit)`, and say what would lift it.
-- **Ask for the missing proof.** At level 1, the first action item is a ten-minute play by the owner, with one question to answer: did they want to keep going?
+- **Say which build you judged.** If the project holds an older complete version and a newer rebuild, review the one in active development unless told otherwise. Never let the older one's ending answer for the newer.
+- **The beginning-to-end cap of 6.0 applies as well.** The lower ceiling wins.
+- **A ceiling is not a target.** Score from the evidence first, then apply it. Show both numbers when they differ, for example `6.5 / 10 (7.4 before the ceiling)`, and say what would lift it.
+- **Be as ready to say yes as no.** A strong answer needs one clear moment, not certainty. Separate what the game lacks from what you had no time to see: check the second in the build before marking it down.
 
-**Step 5: work out the overall.** Average Core Gameplay, Replayability and Completeness (after ceilings) and count it 60%. Average the other seven dimensions and count it 40%. Apply the proof ceiling to the result, round once to one decimal, and show the sum.
+**Step 5: work out the overall.** Average Core Gameplay, Replayability and Completeness (after ceilings) and count it 60%. Average the other seven dimensions and count it 40%. Apply the lowest ceiling to the result, round once to one decimal, and show the sum.
 
 ### Dimensions
 
@@ -162,14 +182,14 @@ Read the text-only draft with the images and evidence lines hidden. Can a reader
 
 Write the full report as a markdown document (`<game-slug>_critique.md`) — in Antigravity, save it as a user-facing sidebar artifact in the conversation's artifact directory; in Claude Code or Codex, save it (and its `evidence/` screenshots) in a clean non-tracked report folder (or wherever the user specifies) so the repo stays clean — with the following structure:
 
-1. **Title & Build Header:** Build commit/branch, sync status against the remote (e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Review Mode** (`Single Agent`, `Focused Deep Dive (<area>)`, or `Specialist Swarm`), **Skill Version** (always print `Skill: blind-game-critique v2.13` matching this file's `metadata.version` field so test runs are traceable), automated check summary, and live browser console error count.
+1. **Title & Build Header:** Build commit/branch, sync status against the remote (e.g., `up to date with origin/main`, or why it could not be synced), **Platform Scope** (`Desktop-only`, `Mobile-only`, or `Desktop + Mobile`), **Review Mode** (`Single Agent`, `Focused Deep Dive (<area>)`, or `Specialist Swarm`), **Skill Version** (always print `Skill: blind-game-critique v2.14` matching this file's `metadata.version` field so test runs are traceable), automated check summary, and live browser console error count.
 2. **Executive Verdict and Scorecard:** Follow the opening verdict with the named benchmarks and a 5-column 10-point scorecard table across all criteria plus an overall readiness bottom row:
    - Exact columns: `| Dimension | Score | Verdict | Biggest Strength | Biggest Gap to AAA |`
    - Always format `Score` to **one decimal place** (e.g., `7.4 / 10`, `8.2 / 10` — never whole numbers) for every dimension and the overall row.
    - Keep `Verdict` short and punchy (2–5 words, e.g., `Flagship differentiator`, `Strong, close`, `Biggest launch risk`).
    - Make `Biggest Strength` specific and concrete (what genuinely hits commercial quality today).
    - Make `Biggest Gap to AAA` pinpoint the single highest-leverage blocker holding that dimension back from an AAA score.
-   - Directly above the table, print `Beginning to end: <Yes, No or Not confirmed> · <how you know>` and `Proof level: <0, R, 1, 2 or 3> · <what proves it> · <what would lift it>`, then the benchmark comparison from Section 4 as a small table.
+   - Directly above the table, print `Beginning to end: <Yes, No or Not confirmed> · <played or traced> · <the chain of stages, or where it stops>` and `Pull: <level> · <Choice, Depth, Return and Range ratings> · <what would lift it>`, then the benchmark comparison from Section 4 as a small table.
    - Include a bold final row for `Overall AAA Readiness` (calculated as Section 4, Step 5) summarizing the composite score, overall verdict, top standout strength, and top priority gaps.
 3. **Verification Boundary (`> [!IMPORTANT]`):** Explicitly separate (a) **Observed Live** (viewports, cold-load capture, test runs), (b) **Owner-Verified** (any human-only checks signed off in `OWNER_VERIFIED.md` or the user's prompt, with date/commit — do not flag these as unverified gaps or launch blockers unless a concrete defect is observed live or the user asks for a re-check), and (c) **Unverified** (remaining human-only checks not yet signed off, such as audio mix by human ear, physical touch/controller feel, real mobile device memory, or outside human playtesting).
 4. **Locked Owner Decisions (if any):** Record non-negotiable choices specified in the user's request or in `OWNER_VERIFIED.md`, and do not recommend reversing them.
